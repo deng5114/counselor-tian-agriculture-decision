@@ -3,6 +3,7 @@ const config = require('../config');
 const TOKEN_URL = 'https://aip.baidubce.com/oauth/2.0/token';
 const ASR_URL = 'https://vop.baidu.com/server_api';
 const PLANT_URL = 'https://aip.baidubce.com/rest/2.0/image-classify/v1/plant';
+const TTS_URL = 'https://tsn.baidu.com/text2audio';
 let tokenCache = null;
 
 class RecognitionError extends Error {
@@ -167,6 +168,45 @@ function resetTokenCache() {
   tokenCache = null;
 }
 
+// 百度短文本在线语音合成（TTS），返回 mp3 音频 Buffer
+async function synthesizeSpeech(text, options = {}) {
+  if (!text || !String(text).trim()) throw new RecognitionError('播报内容不能为空', 400);
+  const clean = String(text).trim().slice(0, 200); // 百度 TTS 单次限 2048 字节，保守截 200 字
+  const fetchImpl = options.fetchImpl || global.fetch;
+  const token = await getAccessToken(fetchImpl, options.now || Date.now());
+  const body = new URLSearchParams({
+    tex: clean,
+    tok: token,
+    cuid: String(options.cuid || 'agriculture-miniprogram').slice(0, 60),
+    ctp: '1',
+    lan: 'zh',
+    spd: '5',   // 语速 0-15
+    pit: '5',   // 音调 0-15
+    vol: '7',   // 音量 0-15
+    per: '0'    // 0=普通女声
+  });
+  let response;
+  try {
+    response = await fetchImpl(TTS_URL, {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: body.toString(),
+      signal: AbortSignal.timeout(15_000)
+    });
+  } catch (error) {
+    throw new RecognitionError('无法连接百度语音合成服务');
+  }
+  const contentType = response.headers.get('content-type') || '';
+  if (!contentType.includes('audio')) {
+    // 失败时百度返回 JSON 错误
+    let errData = {};
+    try { errData = await response.json(); } catch (_) {}
+    throw new RecognitionError(`语音合成失败：${errData.err_msg || response.status}`, 502);
+  }
+  const arrayBuf = await response.arrayBuffer();
+  return Buffer.from(arrayBuf);
+}
+
 module.exports = {
   RecognitionError,
   isConfigured,
@@ -174,5 +214,6 @@ module.exports = {
   extractVoiceFields,
   recognizeVoice,
   recognizePlant,
+  synthesizeSpeech,
   resetTokenCache
 };

@@ -1,26 +1,28 @@
 USE agriculture_decision;
 
-INSERT INTO users (id, openid, nickname, role, region)
+INSERT INTO users (id, openid, nickname, password_hash, role, region)
 VALUES
-  (1, 'demo-farmer-openid', '演示农户', 'farmer', '示范区'),
-  (2, 'demo-agronomist-openid', '演示农技员', 'agronomist', '示范区'),
-  (3, 'demo-admin-openid', '演示管理员', 'admin', '示范区')
+  (1, 'demo-farmer-openid', '演示农户', '9a842c8a7a5ed194a31b3020ec8e2746:8552811289466d5a56d8e5f9fd300246aa736a8b5179253998d0645717344364b44b6adc229a7680ae3c1ca231429d922119fdd549201608bea267f7894f94a2', 'farmer', '示范区'),
+  (2, 'demo-agronomist-openid', '演示农技员', '9a842c8a7a5ed194a31b3020ec8e2746:8552811289466d5a56d8e5f9fd300246aa736a8b5179253998d0645717344364b44b6adc229a7680ae3c1ca231429d922119fdd549201608bea267f7894f94a2', 'agronomist', '示范区'),
+  (3, 'demo-admin-openid', '演示管理员', '9a842c8a7a5ed194a31b3020ec8e2746:8552811289466d5a56d8e5f9fd300246aa736a8b5179253998d0645717344364b44b6adc229a7680ae3c1ca231429d922119fdd549201608bea267f7894f94a2', 'admin', '示范区')
 ON DUPLICATE KEY UPDATE
   nickname = VALUES(nickname),
+  password_hash = VALUES(password_hash),
   role = VALUES(role),
   region = VALUES(region);
 
-INSERT INTO crops (name, suitable_soil, min_temperature, max_temperature, cost_level, experience_level)
+INSERT INTO crops (name, suitable_soil, min_temperature, max_temperature, cost_level, cost_per_mu, experience_level)
 VALUES
-  ('番茄', '壤土,沙壤土', 15, 30, 3, '中等'),
-  ('玉米', '壤土,黑土', 10, 32, 2, '初级'),
-  ('辣椒', '壤土,沙壤土', 18, 30, 3, '中等'),
-  ('小麦', '壤土,黑土', 3, 25, 2, '初级')
+  ('番茄', '壤土,沙壤土', 15, 30, 3, 2000, '中等'),
+  ('玉米', '壤土,黑土', 10, 32, 2, 800, '初级'),
+  ('辣椒', '壤土,沙壤土', 18, 30, 3, 1800, '中等'),
+  ('小麦', '壤土,黑土', 3, 25, 2, 600, '初级')
 ON DUPLICATE KEY UPDATE
   suitable_soil = VALUES(suitable_soil),
   min_temperature = VALUES(min_temperature),
   max_temperature = VALUES(max_temperature),
   cost_level = VALUES(cost_level),
+  cost_per_mu = VALUES(cost_per_mu),
   experience_level = VALUES(experience_level);
 
 INSERT INTO disaster_rules (disaster_type, trigger_condition, impact, measures, source)

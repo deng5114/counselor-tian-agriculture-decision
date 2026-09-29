@@ -10,7 +10,9 @@ coverage/
 .idea/
 .vscode/settings.json
 miniprogram/project.private.config.json
+project.private.config.json
 server/uploads/
 *.db
 *.sqlite
 Thumbs.db
+.codex-tools/

@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const { pool } = require('../db');
 const { requireLogin, requireRole } = require('../middleware/auth');
 
@@ -28,7 +28,7 @@ async function findRecord(id, userId, role) {
   return rows[0];
 }
 
-router.post('/', requireLogin, requireRole('farmer'), async (req, res, next) => {
+router.post('/', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
   try {
     const {
       plotId,
@@ -78,7 +78,7 @@ router.get('/', requireLogin, async (req, res, next) => {
   }
 });
 
-router.get('/:id', requireLogin, requireRole('farmer'), async (req, res, next) => {
+router.get('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
   try {
     const record = await findRecord(req.params.id, req.user.id, 'farmer');
     if (!record) return res.status(404).json({ code: 404, message: '记录不存在或无权访问', data: null });
@@ -86,7 +86,7 @@ router.get('/:id', requireLogin, requireRole('farmer'), async (req, res, next) =
   } catch (error) { next(error); }
 });
 
-router.put('/:id', requireLogin, requireRole('farmer'), async (req, res, next) => {
+router.put('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
   try {
     const existing = await findRecord(req.params.id, req.user.id, 'farmer');
     if (!existing || !['draft', 'rejected'].includes(existing.status)) {
@@ -111,7 +111,7 @@ router.put('/:id', requireLogin, requireRole('farmer'), async (req, res, next) =
   }
 });
 
-router.post('/:id/submit', requireLogin, requireRole('farmer'), async (req, res, next) => {
+router.post('/:id/submit', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
   try {
     const existing = await findRecord(req.params.id, req.user.id, 'farmer');
     if (!existing || !['draft', 'rejected'].includes(existing.status)) {

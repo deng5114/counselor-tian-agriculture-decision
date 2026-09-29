@@ -1,0 +1,90 @@
+<view class="page">
+  <view class="header-card">
+    <text class="title">新品种引种评估</text>
+    <text class="subtitle">改种新品种前先评估：是否适宜、种多少亩、成本回收、怎么防害</text>
+  </view>
+
+  <!-- 输入区 -->
+  <view class="card">
+    <text class="field-label">选择地块</text>
+    <picker mode="selector" range="{{plots}}" range-key="name" value="{{plotIndex}}" bindchange="onPickPlot">
+      <view class="picker-box">{{plots[plotIndex].name || '请选择地块'}}（{{plots[plotIndex].region}}）</view>
+    </picker>
+
+    <text class="field-label">想改种的品种</text>
+    <input class="input" placeholder="如：突尼斯软籽石榴 / 沃柑 / 晚熟芒果" value="{{cropName}}" bindinput="onCrop" />
+    <view class="tags">
+      <view class="tag" wx:for="{{hotCrops}}" wx:key="*this" data-c="{{item}}" bindtap="pickCrop">{{item}}</view>
+    </view>
+
+    <text class="field-label">您的种植经验</text>
+    <picker mode="selector" range="{{levels}}" value="{{levelIndex}}" bindchange="onPickLevel">
+      <view class="picker-box">{{levels[levelIndex]}}</view>
+    </picker>
+
+    <button class="button-primary" bindtap="evaluate" loading="{{loading}}">开始评估</button>
+  </view>
+
+  <!-- 评估结果 -->
+  <block wx:if="{{result}}">
+    <view class="card result-card">
+      <view class="verdict {{result.verdictLevel}}">
+        <text class="verdict-text">{{result.verdict}}</text>
+        <text class="score-badge" wx:if="{{result.score !== null}}">{{result.score}}分</text>
+      </view>
+      <text class="muted">{{result.plotName}} · {{result.plotRegion}} · {{result.areaMu}}亩</text>
+
+      <view class="dim-row" wx:if="{{result.score !== null}}">
+        <text class="dim-label">气候适配</text>
+        <view class="bar"><view class="bar-fill" style="width: {{result.dimensions.climate}}%"></view></view>
+        <text class="dim-val">{{result.dimensions.climate}}</text>
+      </view>
+      <view class="dim-row" wx:if="{{result.score !== null}}">
+        <text class="dim-label">土壤适配</text>
+        <view class="bar"><view class="bar-fill" style="width: {{result.dimensions.soil}}%"></view></view>
+        <text class="dim-val">{{result.dimensions.soil}}</text>
+      </view>
+      <view class="dim-row" wx:if="{{result.score !== null}}">
+        <text class="dim-label">市场行情</text>
+        <view class="bar"><view class="bar-fill" style="width: {{result.dimensions.market}}%"></view></view>
+        <text class="dim-val">{{result.dimensions.market}}</text>
+      </view>
+      <view class="dim-row" wx:if="{{result.score !== null}}">
+        <text class="dim-label">经验匹配</text>
+        <view class="bar"><view class="bar-fill" style="width: {{result.dimensions.experience}}%"></view></view>
+        <text class="dim-val">{{result.dimensions.experience}}</text>
+      </view>
+      <view class="dim-row" wx:if="{{result.score !== null}}">
+        <text class="dim-label">成本压力</text>
+        <view class="bar"><view class="bar-fill" style="width: {{result.dimensions.cost}}%"></view></view>
+        <text class="dim-val">{{result.dimensions.cost}}</text>
+      </view>
+
+      <view class="advice-box">
+        <text class="advice-title">📐 种植面积建议</text>
+        <text class="advice-text">{{result.areaAdvice}}</text>
+      </view>
+
+      <view class="note-line" wx:if="{{result.notes.climate}}">🌡 {{result.notes.climate}}</view>
+      <view class="note-line" wx:if="{{result.notes.soil}}">🪨 {{result.notes.soil}}</view>
+      <view class="note-line" wx:if="{{result.notes.market}}">💰 {{result.notes.market}}{{result.market.avgPrice ? '（参考均价' + result.market.avgPrice + '元/斤）' : ''}}</view>
+      <view class="note-line" wx:if="{{result.notes.experience}}">🧑‍🌾 {{result.notes.experience}}</view>
+      <view class="note-line" wx:if="{{result.notes.cost}}">💸 {{result.notes.cost}}</view>
+    </view>
+
+    <view class="card" wx:if="{{result.diseasePlan.length}}">
+      <text class="card-title">🛡 病虫害预防预案（本地常见）</text>
+      <view class="disease-item" wx:for="{{result.diseasePlan}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <view class="card" wx:if="{{result.graftAdvice.length}}">
+      <text class="card-title">🌿 嫁接/改良建议</text>
+      <view class="graft-item" wx:for="{{result.graftAdvice}}" wx:key="id">
+        <text class="graft-line">{{item.rootstock}} → {{item.scion}}</text>
+        <text class="graft-meta">{{item.method}} · 成活率{{item.survivalRate}}</text>
+        <text class="graft-note">{{item.advantages}}</text>
+        <text class="graft-source">依据：{{item.source}}</text>
+      </view>
+    </view>
+  </block>
+</view>

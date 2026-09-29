@@ -1,23 +1,53 @@
 <view class="page">
   <view class="card welcome-card">
-    <text class="title">你好，{{user.nickname || '演示农户'}}</text>
-    <text class="muted">{{user.region || '示范区'}} · 我的地块</text>
+    <view class="profile-row" bindtap="goProfile">
+      <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <view wx:else class="avatar avatar-placeholder">👤</view>
+      <view class="profile-meta">
+        <text class="title">你好，{{user.nickname || '演示农户'}}</text>
+        <text class="muted">{{user.region || '示范区'}} · 我的地块</text>
+      </view>
+      <text class="profile-arrow">›</text>
+    </view>
   </view>
 
-  <button class="button-primary" bindtap="addPlot">新增地块</button>
-  <button class="button-secondary" bindtap="records">我的种植记录</button>
-  <button class="button-secondary" bindtap="market">市场行情</button>
-
-  <view wx:if="{{plots.length === 0}}" class="card empty-card">
-    <text class="muted">还没有地块，请先新增一块地。</text>
+  <!-- 自动灾害预警横幅（紧凑） -->
+  <view wx:if="{{overview && overview.total}}" class="alert-banner {{overview.summary === 'danger' ? 'alert-danger' : 'alert-warn'}}" bindtap="goDisaster">
+    <text class="alert-title">{{alertSummary}}</text>
+    <text class="alert-link">点击查看详情 ›</text>
+  </view>
+  <view wx:elif="{{overview && overview.summary === 'normal' && plots.length}}" class="alert-banner alert-ok">
+    <text class="alert-title">✅ 未来3天暂无明显灾害风险</text>
   </view>
 
-  <view wx:for="{{plots}}" wx:key="id" class="card">
-    <text class="plot-name">{{item.name}}</text>
-    <text class="plot-info">面积：{{item.area_mu}} 亩</text>
-    <text class="plot-info">土壤：{{item.soil_type}} · 区域：{{item.region}}</text>
-    <button class="button-primary" data-id="{{item.id}}" bindtap="addRecord">填写种植记录</button>
-    <button class="button-secondary" data-id="{{item.id}}" bindtap="recommend">作物推荐</button>
-    <button class="button-secondary" data-id="{{item.id}}" bindtap="disaster">灾害预警</button>
+  <view class="action-grid">
+    <view class="action-tile" bindtap="goPlots">
+      <text class="tile-icon">🗺️</text>
+      <text class="tile-label">我的地块</text>
+    </view>
+    <view class="action-tile" bindtap="goAI">
+      <text class="tile-icon">🤖</text>
+      <text class="tile-label">农技问答</text>
+    </view>
+    <view class="action-tile" bindtap="records">
+      <text class="tile-icon">📋</text>
+      <text class="tile-label">种植记录</text>
+    </view>
+    <view class="action-tile" bindtap="market">
+      <text class="tile-icon">📈</text>
+      <text class="tile-label">市场行情</text>
+    </view>
+    <view class="action-tile" bindtap="goLinkage">
+      <text class="tile-icon">🐄</text>
+      <text class="tile-label">种养结合</text>
+    </view>
+    <view class="action-tile" bindtap="goGrafting">
+      <text class="tile-icon">🌿</text>
+      <text class="tile-label">嫁接推荐</text>
+    </view>
+    <view class="action-tile" bindtap="goProfile">
+      <text class="tile-icon">👤</text>
+      <text class="tile-label">个人主页</text>
+    </view>
   </view>
 </view>

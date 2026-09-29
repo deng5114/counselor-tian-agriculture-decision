@@ -4,6 +4,69 @@
   align-items: center;
 }
 
+.result-head-right {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.speak-btn {
+  font-size: 28rpx;
+  background: #edf2f7;
+  border: 1rpx solid #cbd5e0;
+  border-radius: 50%;
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  padding: 0;
+  margin: 0;
+}
+
+.weather-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.weather-btn {
+  font-size: 24rpx;
+  color: #2f855a;
+  background: #e6f4ea;
+  border: 1rpx solid #2f855a;
+  padding: 0 20rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  margin: 0;
+}
+
+.weather-info {
+  display: block;
+  margin-top: 10rpx;
+  font-size: 24rpx;
+  color: #4a5568;
+}
+
+.profit-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #f0fff4;
+  border-radius: 12rpx;
+  padding: 16rpx 20rpx;
+  margin: 16rpx 0;
+}
+
+.profit-label {
+  font-size: 26rpx;
+  color: #4a5568;
+}
+
+.profit-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #2f855a;
+}
+
 .crop-name {
   font-size: 34rpx;
   font-weight: 700;

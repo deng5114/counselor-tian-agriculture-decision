@@ -1,5 +1,6 @@
 const { request } = require('../../utils/request');
 const { METRICS, numberText, presentRows, presentAnalysis } = require('../../utils/market');
+const voice = require('../../utils/voice');
 
 Page({
   data: {
@@ -19,6 +20,17 @@ Page({
   },
   input(event) {
     this.setData({ [event.currentTarget.dataset.field]: event.detail.value });
+  },
+  voiceField(e) {
+    const field = e.currentTarget.dataset.field;
+    wx.showToast({ title: '开始说话…', icon: 'none' });
+    voice.start();
+    voice.stopAndRecognize().then(data => {
+      const v = data.transcript || (data.fields && data.fields.cropName) || '';
+      if (!v) { wx.showToast({ title: '没听清', icon: 'none' }); return; }
+      this.setData({ [field]: v });
+      wx.showToast({ title: '已填入', icon: 'success' });
+    }).catch(() => wx.showToast({ title: '识别失败', icon: 'none' }));
   },
   async onLoad() {
     this.loadData();

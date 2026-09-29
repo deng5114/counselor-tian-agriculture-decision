@@ -1,0 +1,130 @@
+.plots-page {
+  background: #faf6ec;
+  min-height: 100vh;
+}
+
+.search-bar {
+  padding: 20rpx;
+}
+
+.search-input {
+  background: #fff;
+  border-radius: 40rpx;
+  padding: 18rpx 30rpx;
+  font-size: 28rpx;
+  border: 1rpx solid #f0e8d4;
+}
+
+.field-grid {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10rpx 20rpx 40rpx;
+  gap: 20rpx;
+}
+
+.plot-tile {
+  width: calc(33.33% - 14rpx);
+  aspect-ratio: 1;
+  background: #ffffff;
+  border-radius: 20rpx;
+  border: 1rpx solid #f0e8d4;
+  padding: 16rpx;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(168, 201, 160, 0.12);
+}
+
+.tile-crop-emoji {
+  font-size: 48rpx;
+  margin-bottom: 8rpx;
+}
+
+.tile-name {
+  font-size: 26rpx;
+  font-weight: 700;
+  color: #4a5d4a;
+}
+
+.tile-info {
+  font-size: 20rpx;
+  color: #8b7355;
+  margin-top: 4rpx;
+}
+
+.tile-region {
+  font-size: 20rpx;
+  color: #9aa89a;
+  margin-top: 2rpx;
+}
+
+.add-tile {
+  background: #f5edd8;
+  border: 2rpx dashed #c9b98a;
+}
+
+.plus {
+  font-size: 64rpx;
+  color: #a89968;
+  line-height: 1;
+}
+
+.plus-label {
+  font-size: 22rpx;
+  color: #8b7355;
+  margin-top: 8rpx;
+}
+
+.empty {
+  text-align: center;
+  padding: 80rpx 0;
+}
+
+/* 自定义底部菜单 */
+.menu-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+
+.menu-sheet {
+  width: 100%;
+  background: #fffdf6;
+  border-radius: 32rpx 32rpx 0 0;
+  padding: 20rpx 20rpx calc(40rpx + env(safe-area-inset-bottom));
+}
+
+.menu-title {
+  text-align: center;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #6b8060;
+  padding: 20rpx 0;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 30rpx;
+  font-size: 30rpx;
+  color: #4a5d4a;
+  border-bottom: 1rpx solid #f0e8d4;
+}
+
+.menu-icon {
+  margin-right: 20rpx;
+  font-size: 32rpx;
+}
+
+.menu-cancel {
+  text-align: center;
+  padding: 28rpx;
+  font-size: 30rpx;
+  color: #9aa89a;
+  margin-top: 16rpx;
+}

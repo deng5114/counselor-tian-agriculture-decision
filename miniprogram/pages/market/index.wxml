@@ -1,9 +1,15 @@
 <view class="page">
   <view class="card">
     <text class="title">历史市场行情</text>
-    <text class="field-label">作物</text>
+    <view class="field-row">
+      <text class="field-label">作物</text>
+      <button class="icon-btn" data-field="cropName" bindtap="voiceField">🎙 语音</button>
+    </view>
     <input class="input" data-field="cropName" value="{{cropName}}" bindinput="input" />
-    <text class="field-label">区域</text>
+    <view class="field-row">
+      <text class="field-label">区域</text>
+      <button class="icon-btn" data-field="region" bindtap="voiceField">🎙 语音</button>
+    </view>
     <input class="input" data-field="region" value="{{region}}" bindinput="input" />
     <view class="year-row">
       <input class="input year-input" type="number" data-field="startYear" value="{{startYear}}" bindinput="input" />

@@ -8,8 +8,13 @@ CREATE TABLE users (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   openid VARCHAR(64) NOT NULL UNIQUE,
   nickname VARCHAR(50) NOT NULL,
-  role ENUM('farmer', 'resource_provider', 'agronomist', 'admin') NOT NULL DEFAULT 'farmer',
+  password_hash VARCHAR(255) NOT NULL DEFAULT '',
+  role VARCHAR(50) NOT NULL DEFAULT 'farmer',
   region VARCHAR(100) NOT NULL,
+  avatar_url VARCHAR(255) NOT NULL DEFAULT '',
+  background_url VARCHAR(255) NOT NULL DEFAULT '',
+  bio VARCHAR(1000) NOT NULL DEFAULT '',
+  contact VARCHAR(255) NOT NULL DEFAULT '',
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 );
@@ -18,6 +23,7 @@ CREATE TABLE plots (
   id BIGINT PRIMARY KEY AUTO_INCREMENT,
   user_id BIGINT NOT NULL,
   name VARCHAR(100) NOT NULL,
+  crop_name VARCHAR(50) NOT NULL DEFAULT '',
   area_mu DECIMAL(10,2) NOT NULL,
   soil_type VARCHAR(50) NOT NULL,
   region VARCHAR(100) NOT NULL,
@@ -51,6 +57,7 @@ CREATE TABLE crops (
   min_temperature DECIMAL(5,2) NULL,
   max_temperature DECIMAL(5,2) NULL,
   cost_level TINYINT NOT NULL DEFAULT 3,
+  cost_per_mu DECIMAL(8,2) NOT NULL DEFAULT 1000 COMMENT '每亩每季种植成本（元/亩/季）',
   experience_level VARCHAR(20) NULL,
   enabled BOOLEAN NOT NULL DEFAULT TRUE
 );

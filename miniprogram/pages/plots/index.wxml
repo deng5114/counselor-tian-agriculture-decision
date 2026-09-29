@@ -1,0 +1,43 @@
+<view class="page plots-page">
+  <view class="search-bar">
+    <input class="search-input" placeholder="搜索地块名/作物/区域" value="{{keyword}}" bindinput="onSearch" />
+  </view>
+
+  <view class="field-grid">
+    <view class="plot-tile" wx:for="{{filteredPlots}}" wx:key="id"
+          data-id="{{item.id}}" bindtap="openPlot" bindlongpress="deletePlot">
+      <view class="tile-crop-emoji">🌾</view>
+      <text class="tile-name">{{item.name}}</text>
+      <text class="tile-info">{{item.crop_name || '未种植'}} · {{item.area_mu}}亩</text>
+      <text class="tile-region">{{item.region}}</text>
+    </view>
+    <view class="plot-tile add-tile" bindtap="addPlot">
+      <text class="plus">＋</text>
+      <text class="plus-label">新增地块</text>
+    </view>
+  </view>
+
+  <view wx:if="{{filteredPlots.length === 0}}" class="empty">
+    <text class="muted">没有找到相关地块</text>
+  </view>
+
+  <!-- 自定义操作菜单 -->
+  <view wx:if="{{menuPlot}}" class="menu-mask" bindtap="closeMenu">
+    <view class="menu-sheet" catchtap="">
+      <view class="menu-title">{{menuPlot.name}}</view>
+      <view class="menu-item" data-id="{{menuPlot.id}}" data-act="edit" bindtap="menuAction">
+        <text class="menu-icon">✏️</text><text>编辑地块</text>
+      </view>
+      <view class="menu-item" data-id="{{menuPlot.id}}" data-act="recommend" bindtap="menuAction">
+        <text class="menu-icon">🌱</text><text>作物推荐</text>
+      </view>
+      <view class="menu-item" data-id="{{menuPlot.id}}" data-act="disaster" bindtap="menuAction">
+        <text class="menu-icon">⚠️</text><text>灾害预警</text>
+      </view>
+      <view class="menu-item" data-id="{{menuPlot.id}}" data-act="record" bindtap="menuAction">
+        <text class="menu-icon">📋</text><text>填写种植记录</text>
+      </view>
+      <view class="menu-cancel" bindtap="closeMenu">取消</view>
+    </view>
+  </view>
+</view>

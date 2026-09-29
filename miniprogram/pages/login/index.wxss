@@ -1,26 +1,152 @@
 .login-page {
-  padding-top: 160rpx;
+  padding-top: 100rpx;
+  padding-bottom: 60rpx;
 }
 
 .hero-card {
-  padding: 48rpx 32rpx;
-  background: linear-gradient(135deg, #2f855a, #68d391);
-  color: #ffffff;
+  padding: 56rpx 32rpx;
+  background: linear-gradient(135deg, #c9dcb8, #a8c9a0);
+  color: #4a5d3a;
+  text-align: center;
+  border: none;
 }
 
-.hero-card .muted {
-  color: #e6fffa;
+.hero-emoji {
+  font-size: 80rpx;
+  display: block;
+  margin-bottom: 16rpx;
 }
 
-.role-item {
-  border: 1rpx solid #cbd5e0;
-  border-radius: 12rpx;
+.hero-title {
+  display: block;
+  font-size: 56rpx;
+  color: #4a5d3a;
+  margin-bottom: 12rpx;
+}
+
+.hero-sub {
+  color: #6b8060;
+  font-size: 26rpx;
+}
+
+/* 注册/登录切换 */
+.mode-tabs {
+  display: flex;
+  margin-bottom: 32rpx;
+  border-bottom: 1rpx solid #e8dfc5;
+}
+
+.mode-tab {
+  flex: 1;
+  text-align: center;
+  padding: 20rpx 0;
+  font-size: 30rpx;
+  color: #9aa89a;
+  border-bottom: 4rpx solid transparent;
+}
+
+.mode-active {
+  color: #7fb069;
+  font-weight: 600;
+  border-bottom-color: #7fb069;
+}
+
+/* 表单项 */
+.field {
+  margin-bottom: 28rpx;
+}
+
+.field-label {
+  display: block;
+  font-size: 26rpx;
+  color: #6b8060;
+  margin-bottom: 12rpx;
+}
+
+.input {
+  border: 2rpx solid #e8dfc5;
+  border-radius: 16rpx;
   padding: 22rpx;
-  margin-top: 16rpx;
+  font-size: 28rpx;
+  background: #fffdf6;
 }
 
-.role-active {
-  border-color: #2f855a;
-  background: #e6fffa;
-  color: #276749;
+/* 下拉选择框 */
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 2rpx solid #e8dfc5;
+  border-radius: 16rpx;
+  padding: 22rpx;
+  background: #fffdf6;
 }
+
+.select-text { font-size: 28rpx; color: #4a5d4a; }
+.select-placeholder { font-size: 28rpx; color: #b8b09a; }
+.select-arrow { color: #b8b09a; font-size: 26rpx; }
+
+.form-tip {
+  display: block;
+  margin-top: 20rpx;
+  text-align: center;
+  font-size: 24rpx;
+  color: #b8b09a;
+}
+
+/* 搜索下拉面板 */
+.dropdown-mask {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(74, 93, 74, 0.3);
+  z-index: 90;
+}
+
+.dropdown {
+  position: fixed;
+  left: 24rpx; right: 24rpx; top: 320rpx;
+  z-index: 100;
+  background: #fffdf6;
+  border-radius: 20rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 30rpx rgba(0,0,0,0.15);
+}
+
+.dropdown-search {
+  border-bottom: 1rpx solid #e8dfc5;
+  padding: 22rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.dropdown-list { max-height: 460rpx; }
+
+.dropdown-item {
+  padding: 24rpx;
+  font-size: 28rpx;
+  color: #4a5d4a;
+  border-bottom: 1rpx solid #f5edd8;
+}
+
+.dropdown-item-active {
+  background: #e6f0d8;
+  color: #5a7a52;
+}
+
+.dropdown-empty {
+  padding: 40rpx;
+  text-align: center;
+  color: #b8b09a;
+  font-size: 26rpx;
+}
+
+.btn-locate {
+  font-size: 26rpx;
+  color: #8b7355;
+  background: #f5edd8;
+  border: 1rpx solid #e0d4b0;
+  border-radius: 30rpx;
+  height: 72rpx;
+  line-height: 72rpx;
+  margin: 8rpx 0;
+}
+.loc-tip { font-size:24rpx; color:#7fb069; display:block; margin-top:8rpx; }

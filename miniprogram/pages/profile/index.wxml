@@ -1,0 +1,58 @@
+<view class="page profile-page">
+  <!-- 背景图 -->
+  <view class="bg-wrap">
+    <image wx:if="{{bgUrl}}" class="bg" src="{{bgUrl}}" mode="aspectFill"></image>
+    <view wx:else class="bg bg-placeholder"></view>
+    <view class="bg-edit" bindtap="changeBackground">更换背景</view>
+  </view>
+
+  <!-- 头像 + 基本信息 -->
+  <view class="profile-head">
+    <view class="avatar-wrap" bindtap="changeAvatar">
+      <image wx:if="{{avatarUrl}}" class="avatar" src="{{avatarUrl}}" mode="aspectFill"></image>
+      <view wx:else class="avatar avatar-placeholder">👤</view>
+      <view class="avatar-edit">更换</view>
+    </view>
+    <view class="head-info">
+      <text class="nickname">{{user.nickname || '未命名'}}</text>
+      <text class="role">{{roleLabel}}</text>
+      <text class="region">{{user.region}}</text>
+    </view>
+  </view>
+
+  <!-- 个人简介 / 产品介绍 -->
+  <view class="card">
+    <view class="field-row">
+      <text class="field-label">产品介绍 / 个人简介</text>
+      <button class="icon-btn" data-field="bio" bindtap="voiceField">🎙 语音</button>
+    </view>
+    <textarea
+      class="bio-input"
+      placeholder="介绍你的种植/养殖情况、产品特色、供货能力等，方便与其他农户交流对接"
+      value="{{bio}}"
+      bindinput="onBio"
+      maxlength="1000"
+    ></textarea>
+    <text class="count-tip">{{bio.length}}/1000</text>
+  </view>
+
+  <!-- 联系方式 -->
+  <view class="card">
+    <view class="field-row">
+      <text class="field-label">联系方式</text>
+      <button class="icon-btn" data-field="contact" bindtap="voiceField">🎙 语音</button>
+    </view>
+    <input class="input" placeholder="手机号 / 微信 / 所在基地等" value="{{contact}}" bindinput="onContact" />
+  </view>
+
+  <!-- 所在区域 / 位置 -->
+  <view class="card">
+    <text class="field-label">所在区域（用于匹配本地气候和行情）</text>
+    <input class="input" placeholder="例如：四川 凉山彝族自治州" value="{{region}}" bindinput="onRegion" />
+    <button class="btn-locate" bindtap="geocodeRegion">🔍 根据区域文字定位</button>
+    <button class="btn-locate" bindtap="locateMe">📍 使用我的 GPS 位置</button>
+    <text wx:if="{{locTip}}" class="loc-tip">{{locTip}}</text>
+  </view>
+
+  <button class="button-primary" bindtap="save" disabled="{{saving}}">{{saving ? '保存中…' : '保存资料'}}</button>
+</view>
