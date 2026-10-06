@@ -1,10 +1,25 @@
-const { request } = require('../../utils/request');
+﻿const { request } = require('../../utils/request');
 const { METRICS, numberText, presentRows, presentAnalysis } = require('../../utils/market');
+const voice = require('../../utils/voice');
+
+const ROLE_MARKET = {
+  farmer:      { defaultCrop: '玉米',   label: '作物', hot: ['玉米', '小麦', '水稻', '番茄', '蔬菜'] },
+  fish_farmer:{ defaultCrop: '草鱼',   label: '水产品', hot: ['草鱼', '鲢鱼', '鲫鱼', '虾', '蟹'] },
+  livestock:   { defaultCrop: '生猪',   label: '畜产品', hot: ['生猪', '肉牛', '肉羊', '山羊'] },
+  poultry:     { defaultCrop: '肉鸡',   label: '家禽产品', hot: ['肉鸡', '蛋鸡', '鸭', '鹅'] },
+  fruit_grower:{ defaultCrop: '石榴',   label: '果品', hot: ['石榴', '苹果', '柑橘', '葡萄', '枇杷'] },
+  forestry:    { defaultCrop: '木材',   label: '林产品', hot: ['木材', '竹笋', '核桃', '花椒'] },
+  tea_grower:  { defaultCrop: '茶叶',   label: '茶叶', hot: ['茶叶', '绿茶', '红茶', '乌龙茶'] },
+  other:       { defaultCrop: '玉米',   label: '产品', hot: ['玉米', '生猪', '茶叶'] }
+};
 
 Page({
+  goBack() { wx.navigateBack({ delta: 1 }); },
   data: {
-    cropName: '番茄',
-    region: '示范区',
+    cropName: '玉米',
+    cropLabel: '作物',
+    hotCrops: [],
+    region: '四川凉山',
     startYear: '2022',
     endYear: '2024',
     rows: [],
@@ -12,16 +27,39 @@ Page({
     note: '',
     analysis: null,
     metric: 'price',
-    chartTitle: METRICS.price.title,
-    chartUnit: METRICS.price.unit,
+    chartTitle: '',
+    chartUnit: '',
     loading: false,
     queried: false
   },
   input(event) {
     this.setData({ [event.currentTarget.dataset.field]: event.detail.value });
   },
+  voiceField(e) {
+    const field = e.currentTarget.dataset.field;
+    wx.showToast({ title: '开始说话…', icon: 'none' });
+    voice.start();
+    voice.stopAndRecognize().then(data => {
+      const v = data.transcript || (data.fields && data.fields.cropName) || '';
+      if (!v) { wx.showToast({ title: '没听清', icon: 'none' }); return; }
+      this.setData({ [field]: v });
+      wx.showToast({ title: '已填入', icon: 'success' });
+    }).catch(() => wx.showToast({ title: '识别失败', icon: 'none' }));
+  },
   async onLoad() {
+    const user = wx.getStorageSync('currentUser') || {};
+    const cfg = ROLE_MARKET[user.role] || ROLE_MARKET.other;
+    this.setData({
+      cropName: cfg.defaultCrop,
+      cropLabel: cfg.label,
+      hotCrops: cfg.hot,
+      chartTitle: METRICS.price.title,
+      chartUnit: METRICS.price.unit
+    });
     this.loadData();
+  },
+  pickCrop(e) {
+    this.setData({ cropName: e.currentTarget.dataset.c });
   },
   async loadData() {
     const cropName = this.data.cropName.trim();

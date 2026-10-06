@@ -1,10 +1,10 @@
-const express = require('express');
+﻿const express = require('express');
 const { requireLogin, requireRole } = require('../middleware/auth');
 const { recommend } = require('../services/recommendation');
 
 const router = express.Router();
 
-router.post('/', requireLogin, requireRole('farmer'), async (req, res, next) => {
+router.post('/', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
   try {
     const { plotId, temperature = null, budget = null, experienceLevel = null } = req.body || {};
     if (!plotId) {

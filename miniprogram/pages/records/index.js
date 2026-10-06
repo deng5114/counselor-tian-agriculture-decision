@@ -1,6 +1,7 @@
-const { request } = require('../../utils/request');
+﻿const { request } = require('../../utils/request');
 const labels = { draft: '草稿', pending: '待审核', approved: '已通过', rejected: '已驳回' };
 Page({
+  goBack() { wx.navigateBack({ delta: 1 }); },
   data: { records: [], visible: [], filter: 0, filters: ['全部', '草稿', '待审核', '已通过', '已驳回'], loading: false, error: '', submitting: '' },
   onShow() { this.loadRecords(); },
   async loadRecords() {

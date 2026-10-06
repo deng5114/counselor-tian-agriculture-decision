@@ -20,5 +20,9 @@
     "include": []
   },
   "appid": "wxa0fcdc84b64aca86",
-  "editorSetting": {}
+  "editorSetting": {
+    "tabIndent": "insertSpaces",
+    "tabSize": 2
+  },
+  "condition": {}
 }

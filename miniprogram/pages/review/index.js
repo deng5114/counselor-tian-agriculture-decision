@@ -1,6 +1,7 @@
-const { request } = require('../../utils/request');
+﻿const { request } = require('../../utils/request');
 
 Page({
+  goBack() { wx.navigateBack({ delta: 1 }); },
   data: { records: [] },
   onShow() {
     this.loadRecords();

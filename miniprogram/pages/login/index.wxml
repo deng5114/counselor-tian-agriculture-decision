@@ -1,16 +1,118 @@
 <view class="page login-page">
   <view class="card hero-card">
-    <text class="title">农业作物智能决策</text>
-    <text class="muted">用规则和数据辅助种植决策</text>
+    <text class="hero-emoji">🌾</text>
+    <text class="title hero-title">田参谋</text>
+    <text class="muted hero-sub">让每一块地，都有个懂行的参谋</text>
   </view>
 
   <view class="card">
-    <text class="field-label">选择演示角色</text>
-    <view class="role-list">
-      <view wx:for="{{roles}}" wx:key="value" class="role-item {{role === item.value ? 'role-active' : ''}}" data-role="{{item.value}}" bindtap="chooseRole">
-        {{item.label}}
-      </view>
+    <view class="mode-tabs">
+      <view class="mode-tab {{mode === 'register' ? 'mode-active' : ''}}" data-mode="register" bindtap="switchMode">注册</view>
+      <view class="mode-tab {{mode === 'login' ? 'mode-active' : ''}}" data-mode="login" bindtap="switchMode">登录</view>
     </view>
-    <button class="button-primary" bindtap="login">进入小程序</button>
+
+    <view class="field">
+      <text class="field-label">昵称 / 姓名</text>
+      <input class="input" placeholder="请输入昵称或姓名" value="{{nickname}}" bindinput="onNickname" />
+    </view>
+
+    <!-- 以下仅在注册模式显示 -->
+    <block wx:if="{{mode === 'register'}}">
+      <view class="field">
+        <text class="field-label">身份</text>
+        <view class="select" bindtap="openRoleDropdown">
+          <text class="{{roleLabel ? 'select-text' : 'select-placeholder'}}">{{roleLabel || '请选择身份'}}</text>
+          <text class="select-arrow">▾</text>
+        </view>
+      </view>
+
+      <view class="field" wx:if="{{role === 'other'}}">
+        <text class="field-label">自定义身份</text>
+        <input class="input" placeholder="请输入你的身份" value="{{customRole}}" bindinput="onCustomRole" />
+      </view>
+
+      <view class="field">
+        <text class="field-label">所在省份</text>
+        <view class="select" bindtap="openProvinceDropdown">
+          <text class="{{province ? 'select-text' : 'select-placeholder'}}">{{province || '请选择省份'}}</text>
+          <text class="select-arrow">▾</text>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">具体地点（市/区）</text>
+        <view class="select" bindtap="openCityDropdown">
+          <text class="{{city ? 'select-text' : 'select-placeholder'}}">{{city || (province ? '请选择城市/区县' : '请先选择省份')}}</text>
+          <text class="select-arrow">▾</text>
+        </view>
+      </view>
+
+      <view class="field">
+        <text class="field-label">常住位置（用于后续匹配，可选）</text>
+        <button class="btn-locate" bindtap="locateMe">📍 使用我的当前位置</button>
+        <text wx:if="{{locTip}}" class="loc-tip">{{locTip}}</text>
+      </view>
+    </block>
+
+    <view class="field">
+      <text class="field-label">密码</text>
+      <input class="input" password="{{true}}" placeholder="{{mode === 'register' ? '请设置密码（至少6位）' : '请输入密码'}}" value="{{password}}" bindinput="onPassword" />
+    </view>
+
+    <view class="field" wx:if="{{mode === 'register'}}">
+      <text class="field-label">确认密码</text>
+      <input class="input" password="{{true}}" placeholder="请再次输入密码" value="{{confirmPassword}}" bindinput="onConfirmPassword" />
+    </view>
+
+    <button class="button-primary" bindtap="submit">{{mode === 'register' ? '注册并进入' : '登录'}}</button>
+    <text class="form-tip">{{mode === 'register' ? '首次使用请先注册，注册后自动登录' : '还没有账号？切换到上方"注册"创建'}}</text>
+  </view>
+
+  <!-- 身份下拉 -->
+  <view wx:if="{{roleDropdownOpen}}" class="dropdown-mask" bindtap="closeRoleDropdown"></view>
+  <view wx:if="{{roleDropdownOpen}}" class="dropdown">
+    <input class="dropdown-search" placeholder="搜索身份" value="{{roleKeyword}}" bindinput="onRoleKeyword" focus="{{true}}" catchtap="noop" />
+    <scroll-view class="dropdown-list" scroll-y="{{true}}">
+      <view
+        wx:for="{{filteredRoles}}"
+        wx:key="value"
+        class="dropdown-item {{role === item.value ? 'dropdown-item-active' : ''}}"
+        data-value="{{item.value}}"
+        catchtap="selectRole"
+      >{{item.label}}</view>
+      <view wx:if="{{filteredRoles.length === 0}}" class="dropdown-empty">没有匹配的身份</view>
+    </scroll-view>
+  </view>
+
+  <!-- 省份下拉 -->
+  <view wx:if="{{provinceDropdownOpen}}" class="dropdown-mask" bindtap="closeProvinceDropdown"></view>
+  <view wx:if="{{provinceDropdownOpen}}" class="dropdown">
+    <input class="dropdown-search" placeholder="搜索省份" value="{{provinceKeyword}}" bindinput="onProvinceKeyword" focus="{{true}}" catchtap="noop" />
+    <scroll-view class="dropdown-list" scroll-y="{{true}}">
+      <view
+        wx:for="{{filteredProvinces}}"
+        wx:key="*this"
+        class="dropdown-item {{province === item ? 'dropdown-item-active' : ''}}"
+        data-value="{{item}}"
+        catchtap="selectProvince"
+      >{{item}}</view>
+      <view wx:if="{{filteredProvinces.length === 0}}" class="dropdown-empty">没有匹配的省份</view>
+    </scroll-view>
+  </view>
+
+  <!-- 城市下拉 -->
+  <view wx:if="{{cityDropdownOpen}}" class="dropdown-mask" bindtap="closeCityDropdown"></view>
+  <view wx:if="{{cityDropdownOpen}}" class="dropdown">
+    <input class="dropdown-search" placeholder="搜索城市/区县" value="{{cityKeyword}}" bindinput="onCityKeyword" focus="{{true}}" catchtap="noop" />
+    <scroll-view class="dropdown-list" scroll-y="{{true}}">
+      <view
+        wx:for="{{filteredCities}}"
+        wx:key="*this"
+        class="dropdown-item {{city === item ? 'dropdown-item-active' : ''}}"
+        data-value="{{item}}"
+        catchtap="selectCity"
+      >{{item}}</view>
+      <view wx:if="{{filteredCities.length === 0}}" class="dropdown-empty">没有匹配的地点</view>
+    </scroll-view>
   </view>
 </view>

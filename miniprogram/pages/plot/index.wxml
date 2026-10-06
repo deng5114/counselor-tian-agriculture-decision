@@ -1,14 +1,50 @@
-<view class="page">
+﻿<view class="page">
+  <view class="nav-back" bindtap="goBack">‹ 返回</view>
   <view class="card">
-    <text class="title">新增地块</text>
-    <text class="field-label">地块名称</text>
-    <input class="input" data-field="name" placeholder="例如：一号示范地块" bindinput="input" />
+    <text class="title">{{editId ? '编辑' + plotTerm : '新增' + plotTerm}}</text>
+
+    <text class="field-label">{{plotTerm}}名称</text>
+    <input class="input" data-field="name" placeholder="例如：一号示范{{plotTerm}}" bindinput="input" />
+
+    <text class="field-label">种植作物</text>
+    <view class="icon-btns">
+      <button class="icon-btn" bindtap="takePhoto">📷 拍照</button>
+      <button class="icon-btn" bindtap="chooseAlbum">🖼 相册</button>
+      <button class="icon-btn {{recording ? 'icon-btn-active' : ''}}"
+              bindtouchstart="startRecord" bindtouchend="stopRecord">
+        {{recording ? '● 录音中' : '🎙 语音录入'}}
+      </button>
+    </view>
+    <input class="input" data-field="cropName" placeholder="例如：水稻、番茄（可自定义）" value="{{cropName}}" bindinput="input" />
+
     <text class="field-label">面积（亩）</text>
-    <input class="input" type="digit" data-field="areaMu" placeholder="请输入面积" bindinput="input" />
-    <text class="field-label">土壤类型</text>
-    <input class="input" data-field="soilType" value="{{soilType}}" bindinput="input" />
-    <text class="field-label">所在区域</text>
-    <input class="input" data-field="region" value="{{region}}" bindinput="input" />
-    <button class="button-primary" bindtap="submit">保存地块</button>
+    <input class="input" type="digit" data-field="areaMu" placeholder="请输入面积" value="{{areaMu}}" bindinput="input" />
+
+    <text class="field-label">土壤类型（不填则按省份自动识别）</text>
+    <input class="input" data-field="soilType" placeholder="留空自动识别，或手填：壤土/沙壤土/黏土/黑土" value="{{soilType}}" bindinput="input" />
+
+    <text class="field-label">{{plotTerm}}位置（用于气候/土壤/行情匹配）</text>
+    <view class="loc-options">
+      <view class="loc-opt {{locMode === 'profile' ? 'loc-opt-active' : ''}}" data-mode="profile" bindtap="switchLocMode">
+        🏠 用注册位置
+      </view>
+      <view class="loc-opt {{locMode === 'gps' ? 'loc-opt-active' : ''}}" data-mode="gps" bindtap="switchLocMode">
+        📍 当前GPS
+      </view>
+      <view class="loc-opt {{locMode === 'custom' ? 'loc-opt-active' : ''}}" data-mode="custom" bindtap="switchLocMode">
+        ✏️ 手动输地址
+      </view>
+    </view>
+
+    <!-- 手动输地址 -->
+    <view wx:if="{{locMode === 'custom'}}" class="custom-loc">
+      <input class="input" placeholder="输入地址，如：四川凉山州西昌市" value="{{customAddress}}" data-field="customAddress" bindinput="input" />
+      <button class="icon-btn" bindtap="geocodeAddress" style="margin:8rpx 0;">🔍 解析地址</button>
+      <text wx:if="{{addressResult}}" class="loc-tip">{{addressResult}}</text>
+    </view>
+
+    <text wx:if="{{locTip}}" class="loc-tip">{{locTip}}</text>
+
+    <button class="button-primary" bindtap="submit">保存{{plotTerm}}</button>
   </view>
 </view>

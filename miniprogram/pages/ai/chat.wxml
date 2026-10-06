@@ -1,0 +1,23 @@
+﻿<view class="page chat-page">
+  <view class="nav-back" bindtap="goBack">‹ 返回</view>
+  <view class="chat-header">
+    <text class="chat-title">田参谋·农技问答</text>
+    <text class="clear-btn" bindtap="clearChat">清空</text>
+  </view>
+
+  <scroll-view scroll-y class="chat-list" scroll-into-view="{{scrollTo}}" scroll-with-animation>
+    <view id="msg-{{index}}" wx:for="{{messages}}" wx:key="index" class="msg-row {{item.role === 'user' ? 'me' : 'ai'}}">
+      <view class="bubble {{item.role === 'user' ? 'bubble-me' : 'bubble-ai'}}" bindtap="speakAgain" data-index="{{index}}">{{item.text}}</view>
+    </view>
+    <view wx:if="{{thinking}}" class="msg-row ai">
+      <view class="bubble bubble-ai">田参谋正在思考…</view>
+    </view>
+  </scroll-view>
+
+  <view class="input-bar">
+    <view class="icon-btn" bindtouchstart="startVoice" bindtouchend="stopVoice">🎤</view>
+    <view class="icon-btn" bindtap="takePhoto">📷</view>
+    <input class="chat-input" placeholder="问点种植问题…" value="{{input}}" bindinput="onInput" confirm-type="send" bindconfirm="send" />
+    <button class="send-btn" bindtap="send" disabled="{{!input || thinking}}">发送</button>
+  </view>
+</view>

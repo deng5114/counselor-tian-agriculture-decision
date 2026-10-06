@@ -136,7 +136,8 @@ test('HTTP 与 MySQL：真实文件上传识别及种植记录全流程（云端
     assert.equal(created.status, 201);
     const url = '/plant-records/' + created.data.id;
     assert.equal(created.data.planting_date, '2026-09-22');
-    assert.equal((await call(url, 'GET', undefined, 0)).status, 404);
+    // 非法用户标识应在鉴权阶段被拒绝，不能继续查询他人的记录。
+    assert.equal((await call(url, 'GET', undefined, 0)).status, 401);
     assert.equal((await call(url, 'PUT', { ...body, cropName: '玉米' })).data.crop_name, '玉米');
     assert.equal((await call(url + '/submit', 'POST')).data.status, 'pending');
     assert.equal((await call(url + '/submit', 'POST')).status, 400);

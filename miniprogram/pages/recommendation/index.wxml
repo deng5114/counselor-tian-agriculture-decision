@@ -1,20 +1,38 @@
-<view class="page">
+﻿<view class="page">
+  <view class="nav-back" bindtap="goBack">‹ 返回</view>
   <view class="card">
     <text class="title">作物智能推荐</text>
-    <text class="field-label">当前温度（℃）</text>
+
+    <view class="weather-row">
+      <text class="field-label">{{plotTerm}}当前温度（℃）</text>
+    </view>
     <input class="input" type="digit" data-field="temperature" value="{{temperature}}" bindinput="input" />
-    <text class="field-label">预算（元）</text>
+    <text wx:if="{{weatherInfo}}" class="weather-info">{{weatherInfo}}</text>
+
+    <text class="field-label">这一季预算（元）</text>
     <input class="input" type="digit" data-field="budget" value="{{budget}}" bindinput="input" />
+    <text class="weather-info">指种这一块地一茬作物准备花的钱（含种子、化肥、人工等）</text>
+
     <button class="button-primary" bindtap="submit">开始推荐</button>
   </view>
 
   <view wx:for="{{results}}" wx:key="cropName" class="card result-card">
     <view class="result-head">
       <text class="crop-name">{{index + 1}}. {{item.cropName}}</text>
-      <text class="score">{{item.score}}分</text>
+      <view class="result-head-right">
+        <text class="score">{{item.score}}分</text>
+        <button class="speak-btn" data-index="{{index}}" bindtap="speakResult">🔊</button>
+      </view>
+    </view>
+    <view wx:if="{{item.expectedProfit !== null}}" class="profit-box">
+      <text class="profit-label">预计一季净收益</text>
+      <text class="profit-value">¥{{item.expectedProfit}}</text>
     </view>
     <text class="result-line">土壤适配：{{item.dimensions.soil}} · 气候适配：{{item.dimensions.climate}}</text>
     <text class="result-line">市场稳定：{{item.dimensions.market}} · 成本适配：{{item.dimensions.cost}}</text>
+    <text wx:if="{{item.expectedRevenue !== null}}" class="result-line">
+      预计收入 ¥{{item.expectedRevenue}} − 成本 ¥{{item.expectedCost}} = 净收益 ¥{{item.expectedProfit}}
+    </text>
     <text class="reason">推荐理由：{{item.reasonText}}</text>
     <text wx:if="{{item.risks.length}}" class="risk">风险提示：{{item.riskText}}</text>
   </view>

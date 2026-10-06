@@ -17,26 +17,32 @@ async function fetchOnceOrRetry(url, fetchImpl = fetch) {
 function normalize(raw, location, now = new Date()) {
   const today = chinaDate(now);
   const daily = raw?.daily;
-  const keys = ['precipitation_sum', 'rain_sum', 'showers_sum', 'temperature_2m_min', 'temperature_2m_max'];
+  const keys = ['precipitation_sum', 'rain_sum', 'showers_sum', 'temperature_2m_min', 'temperature_2m_max', 'temperature_2m_mean'];
   if (!raw || raw.error || raw.timezone !== 'Asia/Shanghai' || !Array.isArray(daily?.time) || keys.some(k => !Array.isArray(daily[k]) || daily[k].length !== daily.time.length)) throw fault(502, '天气服务返回不完整数据，请稍后重试');
   const days = [];
-  for (let offset = -7; offset <= 2; offset++) {
+  for (let offset = -30; offset <= 2; offset++) {
     const date = dateOffset(today, offset);
     const i = daily.time.indexOf(date);
     if (i < 0 || keys.some(k => typeof daily[k][i] !== 'number' || !Number.isFinite(daily[k][i]))) throw fault(502, '天气数据存在缺失，暂不能判断风险');
-    const [precipitation, rain, showers, minTemperature, maxTemperature] = keys.map(k => daily[k][i]);
+    const [precipitation, rain, showers, minTemperature, maxTemperature, meanTemperature] = keys.map(k => daily[k][i]);
     if (Math.min(precipitation, rain, showers) < 0 || minTemperature > maxTemperature) throw fault(502, '天气数据异常，请稍后重试');
-    days.push({ date, precipitation, rainfall: Math.round((rain + showers) * 10) / 10, minTemperature, maxTemperature });
+    days.push({ date, precipitation, rainfall: Math.round((rain + showers) * 10) / 10, minTemperature, maxTemperature, meanTemperature });
   }
-  const history = days.slice(0, 7);
+  const history = days.slice(0, 30);
+  const forecast = days.slice(30);
   let dryDays = 0;
   for (const day of [...history].reverse()) { if (day.precipitation >= 1) break; dryDays++; }
+  // 过去30天≥10℃活动积温 GDD10
+  let gdd10 = 0;
+  for (const day of history) { if (day.meanTemperature > 10) gdd10 += (day.meanTemperature - 10); }
   return {
     source: 'Open-Meteo', sourceUrl: 'https://open-meteo.com/', isMock: false,
     fetchedAt: now.toISOString(), timezone: 'Asia/Shanghai', location,
+    elevation: Number(raw.elevation) || null,
     gridLocation: { latitude: raw.latitude, longitude: raw.longitude },
-    forecast: days.slice(7), history, dryDays, dryDaysCapped: dryDays === 7,
-    historyNote: '过去7个完整日的模型天气数据，并非地面实测；日降水不足1毫米计入连续少雨天数，最多统计7天。',
+    forecast, history, dryDays, dryDaysCapped: dryDays >= 30,
+    gdd10: Math.round(gdd10),
+    historyNote: '过去30天模型天气数据（含日均温），并非地面实测。',
     ruleNote: '系统规则生成的农业风险提示，不是气象部门发布的预警。'
   };
 }
@@ -46,7 +52,7 @@ async function getWeather(latitude, longitude, { fetchImpl = fetch, now = new Da
   const hit = cache.get(key);
   if (hit && now.getTime() - hit.time < TTL) return { ...hit.data, cached: true };
   const url = new URL('https://api.open-meteo.com/v1/forecast');
-  url.search = new URLSearchParams({ ...location, daily: 'precipitation_sum,rain_sum,showers_sum,temperature_2m_min,temperature_2m_max', past_days: '7', forecast_days: '3', timezone: 'Asia/Shanghai', temperature_unit: 'celsius', precipitation_unit: 'mm' }).toString();
+  url.search = new URLSearchParams({ ...location, daily: 'precipitation_sum,rain_sum,showers_sum,temperature_2m_min,temperature_2m_max,temperature_2m_mean', past_days: '30', forecast_days: '3', timezone: 'Asia/Shanghai', temperature_unit: 'celsius', precipitation_unit: 'mm' }).toString();
   let raw;
   try {
     const response = await fetchOnceOrRetry(url, fetchImpl);

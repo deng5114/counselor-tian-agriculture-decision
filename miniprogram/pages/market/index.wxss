@@ -44,3 +44,6 @@
 .market-source { color: #718096; font-size: 24rpx; }
 .empty-card { text-align: center; padding: 54rpx 28rpx; }
 .empty-icon { display: block; margin-bottom: 12rpx; color: #a0aec0; font-size: 52rpx; }
+
+.hot-tags { display: flex; flex-wrap: wrap; gap: 12rpx; margin: 12rpx 0; }
+.hot-tag { background: #eef4e7; color: #5a7d50; border-radius: 30rpx; padding: 8rpx 20rpx; font-size: 24rpx; }

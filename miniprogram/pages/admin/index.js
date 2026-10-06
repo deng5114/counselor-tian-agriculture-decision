@@ -1,7 +1,8 @@
-const { request } = require('../../utils/request');
+﻿const { request } = require('../../utils/request');
 const { presentStatistics } = require('../../utils/statistics');
 
 Page({
+  goBack() { wx.navigateBack({ delta: 1 }); },
   data: {
     rawStats: null,
     stats: null,

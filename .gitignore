@@ -7,10 +7,14 @@ build/
 coverage/
 *.log
 *.local
+~$*.docx
 .idea/
 .vscode/settings.json
 miniprogram/project.private.config.json
+project.private.config.json
 server/uploads/
+.codex-tools/
+Counselor Tian/
 *.db
 *.sqlite
 Thumbs.db

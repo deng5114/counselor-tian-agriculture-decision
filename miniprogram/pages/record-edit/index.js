@@ -1,6 +1,7 @@
-const { request, uploadFile } = require('../../utils/request');
+﻿const { request, uploadFile } = require('../../utils/request');
 const statusLabels = { draft: '草稿', pending: '待审核', approved: '已通过', rejected: '已驳回' };
 Page({
+  goBack() { wx.navigateBack({ delta: 1 }); },
   data: {
     id: '', plots: [], plotIndex: 0, loading: true, error: '', busy: false,
     readonly: false, statusLabel: '新记录', reviewComment: '',
@@ -8,9 +9,16 @@ Page({
     experiences: ['初级', '中等', '熟练'], errors: {}, candidate: null, recognitionMessage: '',
     recognitionConfigured: null, recognitionProvider: '', recognitionStatusText: '检测中', recognitionStatusClass: 'checking',
     recording: false, recordingSeconds: 0,
-    imagePreview: '', recognitionAlternatives: []
+    imagePreview: '', recognitionAlternatives: [],
+    plotTerm: '地块'
   },
-  onLoad(options) { this.options = options; this.setupRecorder(); this.load(); },
+  onLoad(options) {
+    this.options = options;
+    const user = wx.getStorageSync('currentUser') || {};
+    this.setData({ plotTerm: getApp().plotTerm(user.role) });
+    this.setupRecorder();
+    this.load();
+  },
   async load() {
     this.setData({ loading: true, error: '' });
     try {
@@ -171,7 +179,7 @@ Page({
     if (this.data.candidate) { wx.showToast({ title: '请先确认或取消候选结果', icon: 'none' }); return; }
     const d = this.data;
     const errors = {};
-    if (!d.plots[d.plotIndex]) errors.plot = '请先新增并选择地块';
+    if (!d.plots[d.plotIndex]) errors.plot = '请先新增并选择' + this.data.plotTerm;
     if (!d.cropName.trim()) errors.crop = '请输入作物名称';
     if (!String(d.budget).trim() || !Number.isFinite(Number(d.budget)) || Number(d.budget) < 0) errors.budget = '预算必须为非负数';
     this.setData({ errors });

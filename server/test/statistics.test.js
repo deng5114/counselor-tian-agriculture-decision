@@ -76,7 +76,10 @@ test('HTTP 与数据库：管理员统计排除未审核记录并正确去重面
     server = app.listen(0, '127.0.0.1');
     await once(server, 'listening');
     const url = `http://127.0.0.1:${server.address().port}/api/statistics/region?region=${encodeURIComponent(region)}`;
-    const response = await fetch(url, { headers: { 'x-demo-user-id': '3', 'x-demo-role': 'admin' } });
+    const response = await fetch(url, {
+      // 即使伪造 farmer 角色，管理员账户也应按数据库中的 admin 角色放行。
+      headers: { 'x-demo-user-id': '3', 'x-demo-role': 'farmer' }
+    });
     const body = await response.json();
     assert.equal(response.status, 200);
     assert.equal(body.data.summary.record_count, 3);
@@ -87,7 +90,8 @@ test('HTTP 与数据库：管理员统计排除未审核记录并正确去重面
     assert.ok(!body.data.byCrop.some((item) => item.crop_name === '辣椒'));
 
     const forbidden = await fetch(url, {
-      headers: { 'x-demo-user-id': String(user.insertId), 'x-demo-role': 'farmer' }
+      // 即使伪造 admin 角色，普通农户也不能访问管理员统计接口。
+      headers: { 'x-demo-user-id': String(user.insertId), 'x-demo-role': 'admin' }
     });
     assert.equal(forbidden.status, 403);
   } finally {

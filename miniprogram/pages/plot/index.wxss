@@ -1,0 +1,144 @@
+.field-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.icon-btns {
+  display: flex;
+  gap: 12rpx;
+  margin: 12rpx 0;
+}
+
+.icon-btns .icon-btn {
+  flex: 1;
+  margin: 0;
+}
+
+.icon-btn {
+  font-size: 22rpx;
+  color: #2f855a;
+  background: #e6f4ea;
+  border: 1rpx solid #2f855a;
+  padding: 0 16rpx;
+  height: 52rpx;
+  line-height: 52rpx;
+  margin: 0;
+  border-radius: 8rpx;
+}
+
+.icon-btn-active {
+  background: #2f855a;
+  color: #ffffff;
+}
+
+/* 下拉选择框 */
+.select {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border: 1rpx solid #cbd5e0;
+  border-radius: 12rpx;
+  padding: 20rpx 22rpx;
+  background: #ffffff;
+}
+
+.select-text {
+  font-size: 28rpx;
+  color: #2d3748;
+}
+
+.select-placeholder {
+  font-size: 28rpx;
+  color: #a0aec0;
+}
+
+.select-arrow {
+  color: #a0aec0;
+  font-size: 26rpx;
+}
+
+/* 搜索下拉面板 */
+.dropdown-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 90;
+}
+
+.dropdown {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  top: 320rpx;
+  z-index: 100;
+  background: #ffffff;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 8rpx 30rpx rgba(0, 0, 0, 0.2);
+}
+
+.dropdown-search {
+  border-bottom: 1rpx solid #e2e8f0;
+  padding: 22rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.dropdown-list {
+  max-height: 460rpx;
+}
+
+.dropdown-item {
+  padding: 24rpx 24rpx;
+  font-size: 28rpx;
+  color: #2d3748;
+  border-bottom: 1rpx solid #f7fafc;
+}
+
+.dropdown-item-active {
+  background: #e6fffa;
+  color: #276749;
+}
+
+.dropdown-empty {
+  padding: 40rpx;
+  text-align: center;
+  color: #a0aec0;
+  font-size: 26rpx;
+}
+
+.loc-tip {
+  font-size: 24rpx;
+  color: #2f855a;
+  margin: 8rpx 0;
+}
+
+.manual-loc, .custom-loc {
+  margin: 8rpx 0;
+}
+
+.loc-options {
+  display: flex;
+  gap: 12rpx;
+  margin: 12rpx 0;
+}
+
+.loc-opt {
+  flex: 1;
+  text-align: center;
+  font-size: 24rpx;
+  padding: 16rpx 0;
+  border: 1rpx solid #cbd5e0;
+  border-radius: 8rpx;
+  color: #4a5568;
+}
+
+.loc-opt-active {
+  background: #e6f4ea;
+  border-color: #2f855a;
+  color: #2f855a;
+  font-weight: bold;
+}

@@ -12,6 +12,7 @@ const {
 } = require('../services/recognition');
 
 const router = express.Router();
+const FARMER_ROLES = ['farmer', 'fish_farmer', 'livestock', 'poultry', 'fruit_grower', 'forestry', 'tea_grower', 'other'];
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: { files: 1, fileSize: 4 * 1024 * 1024 }
@@ -32,7 +33,7 @@ function sendError(error, res, next) {
   return next(error);
 }
 
-router.get('/status', requireLogin, requireRole('farmer'), (req, res) => {
+router.get('/status', requireLogin, requireRole(...FARMER_ROLES), (req, res) => {
   res.json({
     code: 0,
     message: 'ok',
@@ -45,7 +46,7 @@ router.get('/status', requireLogin, requireRole('farmer'), (req, res) => {
   });
 });
 
-router.post('/voice', requireLogin, requireRole('farmer'), receiveFile, async (req, res, next) => {
+router.post('/voice', requireLogin, requireRole(...FARMER_ROLES), receiveFile, async (req, res, next) => {
   try {
     if (!req.file) return res.status(400).json({ code: 400, message: '请上传录音文件', data: null });
     const format = String(req.body.format || 'm4a').toLowerCase();
@@ -73,7 +74,7 @@ router.post('/voice', requireLogin, requireRole('farmer'), receiveFile, async (r
   }
 });
 
-router.post('/image', requireLogin, requireRole('farmer'), receiveFile, async (req, res, next) => {
+router.post('/image', requireLogin, requireRole(...FARMER_ROLES), receiveFile, async (req, res, next) => {
   try {
     if (!req.file) return res.status(400).json({ code: 400, message: '请上传植物图片', data: null });
     if (req.file.size > 3 * 1024 * 1024) {

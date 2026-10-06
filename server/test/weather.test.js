@@ -6,9 +6,10 @@ const { evaluate } = require('../src/services/disaster');
 function fixture(now = new Date('2026-09-22T08:00:00Z')) {
   const start = Date.parse(new Date(+now + 8 * 3600000).toISOString().slice(0, 10) + 'T00:00:00Z');
   return { latitude: 30.6, longitude: 114.3, timezone: 'Asia/Shanghai', daily: {
-    time: Array.from({ length: 10 }, (_, i) => new Date(start + (i - 7) * 86400000).toISOString().slice(0, 10)),
-    precipitation_sum: Array(10).fill(0), rain_sum: Array(10).fill(0), showers_sum: Array(10).fill(0),
-    temperature_2m_min: Array(10).fill(20), temperature_2m_max: Array(10).fill(32)
+    // 服务当前请求过去 30 天和未来 3 天，共 33 天；夹具必须与真实接口字段同步。
+    time: Array.from({ length: 33 }, (_, i) => new Date(start + (i - 30) * 86400000).toISOString().slice(0, 10)),
+    precipitation_sum: Array(33).fill(0), rain_sum: Array(33).fill(0), showers_sum: Array(33).fill(0),
+    temperature_2m_min: Array(33).fill(20), temperature_2m_max: Array(33).fill(32), temperature_2m_mean: Array(33).fill(26)
   } };
 }
 test('坐标拒绝空值和非法值，零坐标合法', () => {
@@ -21,24 +22,24 @@ test('缺失天气不变成零；北京时间日期；历史仅统计完整日',
   const weather = normalize(raw, {}, now);
   assert.equal(weather.forecast[0].date, '2026-09-22');
   assert.equal(weather.history.at(-1).date, '2026-09-21');
-  assert.equal(weather.dryDays, 7);
-  raw.daily.precipitation_sum[5] = 2;
+  assert.equal(weather.dryDays, 30);
+  raw.daily.precipitation_sum[28] = 2;
   assert.equal(normalize(raw, {}, now).dryDays, 1);
-  raw.daily.temperature_2m_min[9] = null;
+  raw.daily.temperature_2m_min[32] = null;
   assert.throws(() => normalize(raw, {}, now), /缺失/);
   assert.throws(() => normalize(null, {}, now), /不完整/);
 });
 test('降雨、干旱、低温与霜冻规则分别触发', () => {
   const now = new Date('2026-09-22T08:00:00Z');
   const raw = fixture(now);
-  raw.daily.rain_sum[8] = 60;
-  raw.daily.precipitation_sum[8] = 60;
-  raw.daily.temperature_2m_min[7] = 10;
-  raw.daily.temperature_2m_min[9] = -3;
+  raw.daily.rain_sum[31] = 60;
+  raw.daily.precipitation_sum[31] = 60;
+  raw.daily.temperature_2m_min[30] = 10;
+  raw.daily.temperature_2m_min[32] = -3;
   const alerts = evaluate(normalize(raw, {}, now), { name: '番茄', min_temperature: 15 });
   assert.deepEqual(new Set(alerts.map(a => a.type)), new Set(['cold', 'rainstorm', 'frost', 'drought']));
   assert.equal(alerts.find(a => a.type === 'frost').date, '2026-09-24');
-  raw.daily.temperature_2m_max[7] = 25;
+  raw.daily.temperature_2m_max[30] = 25;
   assert.ok(!evaluate(normalize(raw, {}, now), { name: '番茄' }).some(a => a.type === 'drought'));
 });
 test('网络错误、限流以及缓存有效期', async () => {
@@ -74,7 +75,8 @@ test('HTTP 与数据库：位置归属、无坐标错误、天气接入（LIVE_W
     if (!live) global.fetch = async () => ({ ok: true, json: async () => fixture(new Date()) });
     const query = `/disaster-alerts?plotId=${p.insertId}&cropName=${encodeURIComponent('番茄')}`;
     assert.equal((await call(query)).status, 400);
-    assert.equal((await call(`/plots/${p.insertId}/location`, 'PUT', { latitude: 30.59, longitude: 114.30 }, 0)).status, 404);
+    // 非法用户标识应在鉴权阶段被拒绝，不能修改其他用户的地块。
+    assert.equal((await call(`/plots/${p.insertId}/location`, 'PUT', { latitude: 30.59, longitude: 114.30 }, 0)).status, 401);
     assert.equal((await call(`/plots/${p.insertId}/location`, 'PUT', { latitude: '', longitude: 114 })).status, 400);
     assert.equal((await call(`/plots/${p.insertId}/location`, 'PUT', { latitude: 30.59, longitude: 114.30 })).status, 200);
     const result = await call(query + '&rainfall=999');

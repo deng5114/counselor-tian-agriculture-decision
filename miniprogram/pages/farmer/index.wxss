@@ -1,5 +1,70 @@
 .welcome-card {
-  background: #f0fff4;
+  background: linear-gradient(135deg, #e6f0d8, #f5edd8);
+  border: none;
+}
+
+.action-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  background: #ffffff;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(168, 201, 160, 0.15);
+  border: 1rpx solid #f0e8d4;
+}
+
+.action-tile {
+  width: 30%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24rpx 0;
+  border-radius: 16rpx;
+  background: #faf6ec;
+  margin-bottom: 16rpx;
+}
+
+.tile-icon {
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
+}
+
+.tile-label {
+  font-size: 24rpx;
+  color: #6b8060;
+}
+
+.profile-row {
+  display: flex;
+  align-items: center;
+}
+
+.avatar {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: 50%;
+  background: #e6fffa;
+}
+
+.avatar-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 56rpx;
+  color: #2f855a;
+}
+
+.profile-meta {
+  margin-left: 24rpx;
+  flex: 1;
+}
+
+.profile-arrow {
+  color: #a0aec0;
+  font-size: 40rpx;
+  margin-left: 8rpx;
 }
 
 .plot-name {
@@ -13,4 +78,50 @@
   display: block;
   color: #4a5568;
   margin-top: 8rpx;
+}
+
+.plot-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.plot-arrow {
+  color: #a0aec0;
+  font-size: 40rpx;
+}
+
+/* 自动灾害预警 */
+.alert-banner {
+  border-radius: 16rpx;
+  padding: 20rpx 24rpx;
+  margin: 20rpx 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.alert-danger {
+  background: #fff5f5;
+  border-left: 8rpx solid #c53030;
+}
+
+.alert-warn {
+  background: #fffaf0;
+  border-left: 8rpx solid #dd6b20;
+}
+
+.alert-ok {
+  background: #f0fff4;
+  border-left: 8rpx solid #2f855a;
+}
+
+.alert-title {
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.alert-link {
+  font-size: 24rpx;
+  color: #8b7355;
 }

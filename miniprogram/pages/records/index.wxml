@@ -1,4 +1,5 @@
-<view class="page">
+﻿<view class="page">
+  <view class="nav-back" bindtap="goBack">‹ 返回</view>
   <view class="card">
     <text class="title">我的种植记录</text>
     <text class="muted">保存草稿，确认信息后提交给农技人员。</text>

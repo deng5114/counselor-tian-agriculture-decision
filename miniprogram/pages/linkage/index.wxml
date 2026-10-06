@@ -1,0 +1,72 @@
+﻿<view class="page">
+  <view class="nav-back" bindtap="goBack">‹ 返回</view>
+  <view class="card">
+    <text class="title">种养结合智能匹配</text>
+    <view class="muted">根据您的{{plotTerm}}、预算和经验，从6种经典模式中推荐最适合的方案。仅供参考。</view>
+
+    <text class="field-label">选择{{plotTerm}}</text>
+    <picker range="{{plots}}" range-key="name" bindchange="choosePlot" disabled="{{!plots.length}}">
+      <view class="input">{{plots[plotIndex].name || '暂无' + plotTerm + '，请先新增'}}</view>
+    </picker>
+
+    <view class="row2">
+      <view class="col">
+        <text class="field-label">启动预算（元）</text>
+        <input class="input" type="digit" value="{{budget}}" bindinput="inputBudget" />
+      </view>
+      <view class="col">
+        <text class="field-label">当前温度（℃）</text>
+        <input class="input" type="digit" value="{{temperature}}" bindinput="inputTemp" placeholder="可选" />
+      </view>
+    </view>
+
+    <text class="field-label">种植经验</text>
+    <picker range="{{experiences}}" bindchange="chooseExp">
+      <view class="input">{{experienceLevel}}</view>
+    </picker>
+  </view>
+
+  <view wx:if="{{loading}}" class="card">分析中…</view>
+
+  <!-- 推荐结果 -->
+  <block wx:for="{{recs}}" wx:key="id" wx:for-item="r">
+    <view class="card rec-card">
+      <view class="link-head">
+        <view class="rec-title-wrap">
+          <text class="rec-badge">推荐{{index+1}}</text>
+          <text class="link-title">{{r.name}}</text>
+        </view>
+        <text class="rec-score">{{r.score}}分</text>
+      </view>
+      <text class="rec-summary">{{r.summary}}</text>
+      <view class="rec-meta">
+        <text>每亩成本 ¥{{r.costPerMu}}</text>
+        <text>约需 ¥{{r.estimatedTotalCost}}</text>
+        <text>经验：{{r.experienceLevel}}</text>
+      </view>
+      <view wx:for="{{r.reasons}}" wx:key="*this" class="reason-line">· {{item}}</view>
+      <view class="reason-line success">成功关键：{{r.successFactors}}</view>
+      <view class="reason-line region">参考地区：{{r.exampleRegion}}</view>
+      <button class="speak-btn" data-index="{{index}}" bindtap="speak">🔊 播报</button>
+    </view>
+  </block>
+
+  <!-- 全部案例 -->
+  <view class="card">
+    <text class="title">全部种养模式</text>
+  </view>
+  <view wx:for="{{all}}" wx:key="id" wx:for-item="c">
+    <view class="card case-card">
+      <view class="link-head">
+        <text class="link-title">{{c.name}}</text>
+        <text wx:if="{{c.score}}" class="case-score">匹配 {{c.score}}分</text>
+      </view>
+      <text class="rec-summary">{{c.summary}}</text>
+      <view class="rec-meta">
+        <text>¥{{c.costPerMu}}/亩</text>
+        <text>{{c.experienceLevel}}</text>
+        <text>需{{c.min_area_mu}}亩起</text>
+      </view>
+    </view>
+  </view>
+</view>

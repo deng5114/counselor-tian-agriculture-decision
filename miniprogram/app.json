@@ -3,25 +3,34 @@
     "pages/login/index",
     "pages/farmer/index",
     "pages/plot/index",
+    "pages/plots/index",
     "pages/recommendation/index",
     "pages/disaster/index",
     "pages/market/index",
     "pages/review/index",
     "pages/admin/index",
     "pages/records/index",
-    "pages/record-edit/index"
+    "pages/record-edit/index",
+    "pages/profile/index",
+    "pages/linkage/index",
+    "pages/ai/chat",
+    "pages/grafting/index"
   ],
   "window": {
-    "navigationBarTitleText": "农业作物智能决策",
-    "navigationBarBackgroundColor": "#2f855a",
+    "navigationBarTitleText": "田参谋",
+    "navigationBarBackgroundColor": "#a8c9a0",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#f5f7f5"
+    "backgroundColor": "#faf6ec"
   },
   "permission": {
+    "scope.userLocation": {
+      "desc": "用于获取您所在位置，自动匹配当地气候与作物推荐"
+    },
     "scope.record": {
       "desc": "用于将种植信息语音转换为待确认的表单候选内容"
     }
   },
+  "requiredPrivateInfos": ["getLocation"],
   "style": "v2",
   "sitemapLocation": "sitemap.json"
 }

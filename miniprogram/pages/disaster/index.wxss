@@ -8,11 +8,29 @@
 }
 
 .alert-title {
-  display: block;
+  flex: 1;
   color: #c05621;
   font-size: 34rpx;
   font-weight: 700;
+}
+
+.alert-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   margin-bottom: 14rpx;
+}
+
+.speak-btn {
+  font-size: 28rpx;
+  background: #edf2f7;
+  border: 1rpx solid #cbd5e0;
+  border-radius: 50%;
+  width: 56rpx;
+  height: 56rpx;
+  line-height: 56rpx;
+  padding: 0;
+  margin: 0;
 }
 
 .alert-line,
@@ -25,4 +43,25 @@
 .alert-source {
   color: #718096;
   font-size: 24rpx;
+}
+
+.alert-date {
+  font-size: 22rpx;
+  color: #b8b09a;
+  margin-bottom: 12rpx;
+}
+
+.picker-box {
+  background: #f7fafc;
+  border: 1rpx solid #cbd5e0;
+  border-radius: 8rpx;
+  padding: 20rpx;
+  font-size: 28rpx;
+  margin: 12rpx 0;
+}
+
+.loc-tip {
+  font-size: 24rpx;
+  color: #4a5568;
+  margin-top: 8rpx;
 }
