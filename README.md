@@ -25,13 +25,13 @@ screenshots/   界面截图
 
 已完成项目中期版本：微信小程序包含注册登录、地块和种植记录、规则推荐、天气灾害预警、市场行情、农技审核、区域统计、农技问答、种养结合和嫁接参考等页面；后端提供相应 API，数据库脚本与演示数据已纳入仓库。
 
-截至 2026-10-06，后端 14 个自动化测试全部通过，59 个 JavaScript 文件已通过语法检查。详细过程见根目录的《单元测试与代码评审过程文档.docx》和《项目中期作品完成情况描述.docx》。
+截至 2026-10-06，后端 44 个自动化测试全部通过，60 个 JavaScript 文件已通过语法检查。详细过程见根目录的《单元测试与代码评审过程文档.docx》和《项目中期作品完成情况描述.docx》。
 
 ## 本地启动与验证
 
-1. 在 MySQL 中依次执行 `database/schema.sql`、`database/seed.sql`，并按 `server/.env.example` 创建本地 `server/.env`。
+1. 在 MySQL 中依次执行 `database/schema.sql`、`database/seed.sql`，并按 `server/.env.example` 创建本地 `server/.env`。若本机已使用过旧版数据库，再执行 `database/migrate_midterm_schema.sql` 升级字段；脚本可重复执行且不会删除原数据。
 2. 进入 `server/`，执行 `npm install`（首次安装依赖），再执行 `npm start`；健康检查地址为 `http://127.0.0.1:3000/api/health`。
-3. 在 `server/` 执行 `npm test`，运行 14 个 Node.js 自动化测试。
+3. 在 `server/` 执行 `npm test`，运行 44 个 Node.js 自动化测试。
 4. 在微信开发者工具导入 `miniprogram/`；本机模拟器默认使用 `http://127.0.0.1:3000`。
 
 真机不能访问 `127.0.0.1`。确保手机和电脑位于同一局域网后，可在微信开发者工具控制台执行：
