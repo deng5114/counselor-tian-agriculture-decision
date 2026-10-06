@@ -18,3 +18,4 @@ Counselor Tian/
 *.db
 *.sqlite
 Thumbs.db
+.codex-tools/
