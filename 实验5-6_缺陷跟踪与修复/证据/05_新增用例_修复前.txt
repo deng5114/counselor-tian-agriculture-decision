@@ -1,0 +1,652 @@
+TAP version 13
+# Subtest: 实验5和6 缺陷复现与回归
+    # Subtest: EXP-01 初始化包含用户经纬度字段
+    not ok 1 - EXP-01 初始化包含用户经纬度字段
+      ---
+      duration_ms: 11.6694
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:51:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        The expression evaluated to a falsy value:
+        
+          assert.ok(names.includes('home_lat') && names.includes('home_lng'))
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: true
+      actual: false
+      operator: '=='
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:54:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Promise.all (index 0)
+        async Suite.run (node:internal/test_runner/test:1442:7)
+        async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+      ...
+    # Subtest: EXP-02 新增地块拒绝非法面积 "abc"
+    not ok 2 - EXP-02 新增地块拒绝非法面积 "abc"
+      ---
+      duration_ms: 49.429
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:58:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:59:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-03 新增地块拒绝非法面积 true
+    not ok 3 - EXP-03 新增地块拒绝非法面积 true
+      ---
+      duration_ms: 6.9679
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:58:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:59:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# Error: Out of range value for column 'area_mu' at row 1
+#     at E:\\软件测试\\Counselor Tian\\server\\src\\routes\\plots.js:69:33
+#     at Layer.handle [as handle_request] (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\layer.js:95:5)
+#     at next (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\route.js:149:13)
+#     at E:\\软件测试\\Counselor Tian\\server\\src\\middleware\\auth.js:47:5
+#     at Layer.handle [as handle_request] (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\layer.js:95:5)
+#     at next (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\route.js:149:13)
+#     at requireLogin (E:\\软件测试\\Counselor Tian\\server\\src\\middleware\\auth.js:31:5)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+#   code: 'ER_WARN_DATA_OUT_OF_RANGE',
+#   errno: 1264,
+#   sqlState: '22003',
+#   sqlMessage: "Out of range value for column 'area_mu' at row 1",
+#   sql: 'INSERT INTO plots (user_id, name, crop_name, area_mu, soil_type, region, latitude, longitude)\\n' +
+#     '       VALUES (?, ?, ?, ?, ?, ?, ?, ?)'
+# }
+    # Subtest: EXP-04 新增地块拒绝非法面积 100000000
+    not ok 4 - EXP-04 新增地块拒绝非法面积 100000000
+      ---
+      duration_ms: 7.3099
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:58:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        500 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:59:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-05 新增地块拒绝非法面积 0.001
+    not ok 5 - EXP-05 新增地块拒绝非法面积 0.001
+      ---
+      duration_ms: 7.1332
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:58:5'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:59:14)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-06 修改地块拒绝非数值面积且原数据不变
+    not ok 6 - EXP-06 修改地块拒绝非数值面积且原数据不变
+      ---
+      duration_ms: 10.6018
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:62:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:64:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-07 新增地块拒绝空白名称
+    not ok 7 - EXP-07 新增地块拒绝空白名称
+      ---
+      duration_ms: 5.8639
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:68:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:69:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-08 修改地块拒绝空白区域
+    not ok 8 - EXP-08 修改地块拒绝空白区域
+      ---
+      duration_ms: 7.1391
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:71:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:72:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-09 新增地块拒绝越界纬度
+    not ok 9 - EXP-09 新增地块拒绝越界纬度
+      ---
+      duration_ms: 7.3505
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:74:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:75:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-10 修改地块拒绝越界经度
+    not ok 10 - EXP-10 修改地块拒绝越界经度
+      ---
+      duration_ms: 9.1267
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:77:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:78:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-11 新增地块拒绝只提供一个坐标
+    not ok 11 - EXP-11 新增地块拒绝只提供一个坐标
+      ---
+      duration_ms: 5.9558
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:80:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        201 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 201
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:81:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-12 合法零坐标和面积下界可以保存
+    ok 12 - EXP-12 合法零坐标和面积下界可以保存
+      ---
+      duration_ms: 4.3565
+      type: 'test'
+      ...
+    # Subtest: EXP-13 不提供坐标可保存为空
+    ok 13 - EXP-13 不提供坐标可保存为空
+      ---
+      duration_ms: 3.167
+      type: 'test'
+      ...
+    # Subtest: EXP-14 删除不存在的地块返回404
+    not ok 14 - EXP-14 删除不存在的地块返回404
+      ---
+      duration_ms: 2.6268
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:92:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 404
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 404
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:93:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-15 删除他人地块返回404并保留数据
+    not ok 15 - EXP-15 删除他人地块返回404并保留数据
+      ---
+      duration_ms: 3.654
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:95:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 404
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 404
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:97:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# Error: Cannot delete or update a parent row: a foreign key constraint fails (`agriculture_experiment_56`.`plant_records`, CONSTRAINT `plant_records_ibfk_1` FOREIGN KEY (`plot_id`) REFERENCES `plots` (`id`))
+#     at E:\\软件测试\\Counselor Tian\\server\\src\\routes\\plots.js:11:16
+#     at Layer.handle [as handle_request] (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\layer.js:95:5)
+#     at next (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\route.js:149:13)
+#     at E:\\软件测试\\Counselor Tian\\server\\src\\middleware\\auth.js:47:5
+#     at Layer.handle [as handle_request] (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\layer.js:95:5)
+#     at next (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\route.js:149:13)
+#     at requireLogin (E:\\软件测试\\Counselor Tian\\server\\src\\middleware\\auth.js:31:5)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+#   code: 'ER_ROW_IS_REFERENCED_2',
+#   errno: 1451,
+#   sqlState: '23000',
+#   sqlMessage: 'Cannot delete or update a parent row: a foreign key constraint fails (`agriculture_experiment_56`.`plant_records`, CONSTRAINT `plant_records_ibfk_1` FOREIGN KEY (`plot_id`) REFERENCES `plots` (`id`))',
+#   sql: 'DELETE FROM plots WHERE id = ? AND user_id = ?'
+# }
+    # Subtest: EXP-16 删除已有种植记录的地块返回409
+    not ok 16 - EXP-16 删除已有种植记录的地块返回409
+      ---
+      duration_ms: 9.7351
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:100:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        500 !== 409
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 409
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:103:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-17 删除自己的空地块成功且重复删除返回404
+    not ok 17 - EXP-17 删除自己的空地块成功且重复删除返回404
+      ---
+      duration_ms: 6.7389
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:106:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 404
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 404
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:109:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-18 两名审核员同时审核仅一次成功且仅一条审计
+    not ok 18 - EXP-18 两名审核员同时审核仅一次成功且仅一条审计
+      ---
+      duration_ms: 26.5261
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:111:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly deep-equal:
+        + actual - expected
+        
+          [
+            200,
+        +   200
+        -   409
+          ]
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected:
+        0: 200
+        1: 409
+      actual:
+        0: 200
+        1: 200
+      operator: 'deepStrictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:132:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# Error: Data too long for column 'review_comment' at row 1
+#     at reviewRecord (E:\\软件测试\\Counselor Tian\\server\\src\\routes\\reviews.js:45:24)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+#   code: 'ER_DATA_TOO_LONG',
+#   errno: 1406,
+#   sqlState: '22001',
+#   sqlMessage: "Data too long for column 'review_comment' at row 1",
+#   sql: 'UPDATE plant_records SET status = ?, review_comment = ? WHERE id = ?'
+# }
+    # Subtest: EXP-19 审核拒绝501字意见且记录保持待审核
+    not ok 19 - EXP-19 审核拒绝501字意见且记录保持待审核
+      ---
+      duration_ms: 10.3008
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:138:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        500 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:140:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-20 审核拒绝对象类型的意见
+    not ok 20 - EXP-20 审核拒绝对象类型的意见
+      ---
+      duration_ms: 7.1314
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:143:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        200 !== 400
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 400
+      actual: 200
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-defects.test.js:144:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: EXP-21 500字审核意见可保存
+    ok 21 - EXP-21 500字审核意见可保存
+      ---
+      duration_ms: 8.0732
+      type: 'test'
+      ...
+    # Subtest: EXP-22 无意见驳回返回400
+    ok 22 - EXP-22 无意见驳回返回400
+      ---
+      duration_ms: 5.4411
+      type: 'test'
+      ...
+    # Subtest: EXP-23 已审核记录不可重复审核
+    ok 23 - EXP-23 已审核记录不可重复审核
+      ---
+      duration_ms: 5.7863
+      type: 'test'
+      ...
+# Error: 实验故障注入
+#     at connection.execute (E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:160:63)
+#     at reviewRecord (E:\\软件测试\\Counselor Tian\\server\\src\\routes\\reviews.js:54:24)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    # Subtest: EXP-24 审计写入故障使状态和审计一起回滚
+    ok 24 - EXP-24 审计写入故障使状态和审计一起回滚
+      ---
+      duration_ms: 11.8303
+      type: 'test'
+      ...
+    1..24
+not ok 1 - 实验5和6 缺陷复现与回归
+  ---
+  duration_ms: 326.9704
+  type: 'suite'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:7:1'
+  failureType: 'subtestsFailed'
+  error: '18 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: UI-01 注册位置为空时保留空坐标并提示补充
+not ok 2 - UI-01 注册位置为空时保留空坐标并提示补充
+  ---
+  duration_ms: 3.742
+  type: 'test'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-plot-ui.test.js:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-plot-ui.test.js:19:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: UI-02 编辑无坐标地块不产生零坐标
+not ok 3 - UI-02 编辑无坐标地块不产生零坐标
+  ---
+  duration_ms: 1.3788
+  type: 'test'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-plot-ui.test.js:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-plot-ui.test.js:24:37)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: UI-03 合法零坐标不应误判为缺失
+ok 4 - UI-03 合法零坐标不应误判为缺失
+  ---
+  duration_ms: 1.5751
+  type: 'test'
+  ...
+# Subtest: UI-04 切换到缺失的注册位置应清除旧坐标
+not ok 5 - UI-04 切换到缺失的注册位置应清除旧坐标
+  ---
+  duration_ms: 0.9862
+  type: 'test'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-plot-ui.test.js:30:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    0 !== null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-plot-ui.test.js:32:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: UI-05 GPS请求采用后端要求的WGS84坐标系
+not ok 6 - UI-05 GPS请求采用后端要求的WGS84坐标系
+  ---
+  duration_ms: 1.2687
+  type: 'test'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-plot-ui.test.js:34:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'gcj02' !== 'wgs84'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'wgs84'
+  actual: 'gcj02'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-plot-ui.test.js:35:62)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: UI-06 非数值面积被前端拦截
+not ok 7 - UI-06 非数值面积被前端拦截
+  ---
+  duration_ms: 1.3637
+  type: 'test'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\experiment-plot-ui.test.js:37:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    1 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\experiment-plot-ui.test.js:39:31)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 30
+# suites 1
+# pass 7
+# fail 23
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 656.2351

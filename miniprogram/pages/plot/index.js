@@ -1,5 +1,11 @@
 ﻿const { request, uploadFile } = require('../../utils/request');
 
+function validLocation(latitude, longitude) {
+  const valid = (value, limit) => ['number', 'string'].includes(typeof value) &&
+    String(value).trim() !== '' && Number.isFinite(Number(value)) && Math.abs(Number(value)) <= limit;
+  return valid(latitude, 90) && valid(longitude, 180);
+}
+
 Page({
   goBack() { wx.navigateBack({ delta: 1 }); },
   data: {
@@ -60,6 +66,7 @@ Page({
   async loadForEdit(id) {
     try {
       const p = await request({ url: '/api/plots/' + id });
+      const hasLocation = validLocation(p.latitude, p.longitude);
       this.setData({
         editId: Number(id),
         name: p.name,
@@ -67,10 +74,10 @@ Page({
         areaMu: String(p.area_mu),
         soilType: p.soil_type || '',
         region: p.region || '',
-        latitude: Number(p.latitude),
-        longitude: Number(p.longitude),
+        latitude: hasLocation ? Number(p.latitude) : null,
+        longitude: hasLocation ? Number(p.longitude) : null,
         locMode: 'custom',
-        locTip: '当前位置：' + Number(p.latitude).toFixed(4) + ', ' + Number(p.longitude).toFixed(4)
+        locTip: hasLocation ? '当前位置：' + Number(p.latitude).toFixed(4) + ', ' + Number(p.longitude).toFixed(4) : '尚未保存位置，请选择位置'
       });
     } catch (e) {
       wx.showToast({ title: this.data.plotTerm + '加载失败', icon: 'none' });
@@ -101,20 +108,20 @@ Page({
 
   useProfileLocation() {
     const { homeLat, homeLng, homeRegion } = this.data;
-    if (Number.isFinite(Number(homeLat)) && Number.isFinite(Number(homeLng))) {
+    if (validLocation(homeLat, homeLng)) {
       this.setData({
         latitude: Number(homeLat), longitude: Number(homeLng),
         region: homeRegion,
         locTip: '使用注册位置：' + homeRegion + '（' + Number(homeLat).toFixed(4) + ', ' + Number(homeLng).toFixed(4) + '）'
       });
     } else {
-      this.setData({ locTip: '注册时未保存位置，请选择其他方式' });
+      this.setData({ latitude: null, longitude: null, locTip: '注册时未保存位置，请选择其他方式' });
     }
   },
 
   useGps() {
     wx.getLocation({
-      type: 'gcj02',
+      type: 'wgs84',
       success: (res) => {
         this.setData({
           latitude: Number(res.latitude.toFixed(6)),
@@ -184,10 +191,12 @@ Page({
 
   async submit() {
     const { editId, name, cropName, areaMu, soilType, region, latitude, longitude } = this.data;
-    if (!name || !areaMu || Number(areaMu) <= 0) {
+    const area = Number(areaMu);
+    if (!name || !name.trim() || !areaMu || !Number.isFinite(area) || area < 0.01 || area > 99999999.99 ||
+        Math.abs(area * 100 - Math.round(area * 100)) > 0.00001) {
       wx.showToast({ title: '请填写' + this.data.plotTerm + '名称和有效面积', icon: 'none' }); return;
     }
-    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
+    if (!validLocation(latitude, longitude)) {
       wx.showToast({ title: '请选择' + this.data.plotTerm + '位置', icon: 'none' }); return;
     }
     try {

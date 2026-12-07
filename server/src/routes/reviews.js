@@ -22,7 +22,11 @@ router.get('/pending', requireLogin, requireRole('agronomist'), async (req, res,
 
 async function reviewRecord(req, res, next, result) {
   try {
-    const comment = String(req.body?.comment || '').trim();
+    const inputComment = req.body?.comment ?? '';
+    if (typeof inputComment !== 'string' || inputComment.length > 500) {
+      return res.status(400).json({ code: 400, message: '审核意见必须为不超过500字的文本', data: null });
+    }
+    const comment = inputComment.trim();
     if (result === 'rejected' && !comment) {
       return res.status(400).json({ code: 400, message: '驳回时必须填写审核意见', data: null });
     }
@@ -42,10 +46,14 @@ async function reviewRecord(req, res, next, result) {
     const connection = await pool.getConnection();
     try {
       await connection.beginTransaction();
-      await connection.execute(
-        `UPDATE plant_records SET status = ?, review_comment = ? WHERE id = ?`,
+      const [update] = await connection.execute(
+        `UPDATE plant_records SET status = ?, review_comment = ? WHERE id = ? AND status = 'pending'`,
         [nextStatus, comment || '审核通过', req.params.id]
       );
+      if (!update.affectedRows) {
+        await connection.rollback();
+        return res.status(409).json({ code: 409, message: '记录已被其他请求审核，请刷新后重试', data: null });
+      }
       await connection.execute(
         `INSERT INTO audit_records (target_type, target_id, reviewer_id, result, comment)
          VALUES ('plant_record', ?, ?, ?, ?)`,

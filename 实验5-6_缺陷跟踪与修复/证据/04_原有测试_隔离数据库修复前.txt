@@ -1,0 +1,413 @@
+TAP version 13
+# Subtest: 核心接口：注册、鉴权、资料与地块
+    # Subtest: 01 健康检查返回运行状态
+    ok 1 - 01 健康检查返回运行状态
+      ---
+      duration_ms: 40.9514
+      type: 'test'
+      ...
+    # Subtest: 02 私有健康检查拒绝未登录请求
+    ok 2 - 02 私有健康检查拒绝未登录请求
+      ---
+      duration_ms: 5.1314
+      type: 'test'
+      ...
+    # Subtest: 03 私有健康检查拒绝非法用户标识
+    ok 3 - 03 私有健康检查拒绝非法用户标识
+      ---
+      duration_ms: 3.2501
+      type: 'test'
+      ...
+    # Subtest: 04 可获取完整角色选项
+    ok 4 - 04 可获取完整角色选项
+      ---
+      duration_ms: 4.8584
+      type: 'test'
+      ...
+    # Subtest: 05 注册拒绝空昵称
+    ok 5 - 05 注册拒绝空昵称
+      ---
+      duration_ms: 218.1828
+      type: 'test'
+      ...
+    # Subtest: 06 注册拒绝空角色
+    ok 6 - 06 注册拒绝空角色
+      ---
+      duration_ms: 3.7701
+      type: 'test'
+      ...
+    # Subtest: 07 注册拒绝过短密码
+    ok 7 - 07 注册拒绝过短密码
+      ---
+      duration_ms: 3.6162
+      type: 'test'
+      ...
+# Error: Unknown column 'home_lat' in 'field list'
+#     at E:\\软件测试\\Counselor Tian\\server\\src\\routes\\auth.js:51:33
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+#   code: 'ER_BAD_FIELD_ERROR',
+#   errno: 1054,
+#   sqlState: '42S22',
+#   sqlMessage: "Unknown column 'home_lat' in 'field list'",
+#   sql: 'INSERT INTO users (openid, nickname, password_hash, role, region, home_lat, home_lng) VALUES (?, ?, ?, ?, ?, ?, ?)'
+# }
+    # Subtest: 08 注册成功仅返回演示用户标识
+    not ok 8 - 08 注册成功仅返回演示用户标识
+      ---
+      duration_ms: 58.8406
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:116:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        500 !== 201
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 201
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\core-api.test.js:121:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 09 注册拒绝重复昵称
+    not ok 9 - 09 注册拒绝重复昵称
+      ---
+      duration_ms: 0.8533
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:126:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'nickname')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\core-api.test.js:129:40)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 10 登录要求昵称
+    ok 10 - 10 登录要求昵称
+      ---
+      duration_ms: 4.3413
+      type: 'test'
+      ...
+    # Subtest: 11 登录要求密码
+    not ok 11 - 11 登录要求密码
+      ---
+      duration_ms: 0.2663
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:139:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'nickname')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\core-api.test.js:140:97)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 12 登录不存在的账号返回 404
+    ok 12 - 12 登录不存在的账号返回 404
+      ---
+      duration_ms: 5.7926
+      type: 'test'
+      ...
+    # Subtest: 13 登录拒绝错误密码
+    not ok 13 - 13 登录拒绝错误密码
+      ---
+      duration_ms: 0.5937
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:149:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'nickname')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\core-api.test.js:150:97)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 14 登录成功返回用户资料和用户标识
+    not ok 14 - 14 登录成功返回用户资料和用户标识
+      ---
+      duration_ms: 0.4575
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:154:3'
+      failureType: 'testCodeFailure'
+      error: "Cannot read properties of undefined (reading 'nickname')"
+      code: 'ERR_TEST_FAILURE'
+      name: 'TypeError'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\core-api.test.js:155:97)
+        Test.runInAsyncScope (node:async_hooks:214:14)
+        Test.run (node:internal/test_runner/test:1047:25)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# Error: Unknown column 'home_lat' in 'field list'
+#     at E:\\软件测试\\Counselor Tian\\server\\src\\routes\\profile.js:50:31
+#     at Layer.handle [as handle_request] (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\layer.js:95:5)
+#     at next (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\route.js:149:13)
+#     at requireLogin (E:\\软件测试\\Counselor Tian\\server\\src\\middleware\\auth.js:31:5)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+#   code: 'ER_BAD_FIELD_ERROR',
+#   errno: 1054,
+#   sqlState: '42S22',
+#   sqlMessage: "Unknown column 'home_lat' in 'field list'",
+#   sql: 'SELECT id, nickname, role, region, home_lat, home_lng, avatar_url, background_url, bio, contact FROM users WHERE id = ?'
+# }
+    # Subtest: 15 已登录用户可读取个人资料
+    not ok 15 - 15 已登录用户可读取个人资料
+      ---
+      duration_ms: 6.4402
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:161:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        500 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\core-api.test.js:163:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+# Error: Unknown column 'home_lat' in 'field list'
+#     at E:\\软件测试\\Counselor Tian\\server\\src\\routes\\profile.js:65:16
+#     at Layer.handle [as handle_request] (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\layer.js:95:5)
+#     at next (E:\\软件测试\\Counselor Tian\\server\\node_modules\\express\\lib\\router\\route.js:149:13)
+#     at requireLogin (E:\\软件测试\\Counselor Tian\\server\\src\\middleware\\auth.js:31:5)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5) {
+#   code: 'ER_BAD_FIELD_ERROR',
+#   errno: 1054,
+#   sqlState: '42S22',
+#   sqlMessage: "Unknown column 'home_lat' in 'field list'",
+#   sql: 'UPDATE users SET bio = ?, contact = ?, region = COALESCE(?, region), home_lat = COALESCE(?, home_lat), home_lng = COALESCE(?, home_lng) WHERE id = ?'
+# }
+    # Subtest: 16 已登录用户可更新个人资料
+    not ok 16 - 16 已登录用户可更新个人资料
+      ---
+      duration_ms: 4.8437
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:168:3'
+      failureType: 'testCodeFailure'
+      error: |-
+        Expected values to be strictly equal:
+        
+        500 !== 200
+        
+      code: 'ERR_ASSERTION'
+      name: 'AssertionError'
+      expected: 200
+      actual: 500
+      operator: 'strictEqual'
+      stack: |-
+        TestContext.<anonymous> (E:\软件测试\Counselor Tian\server\test\core-api.test.js:174:12)
+        process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+        async Test.run (node:internal/test_runner/test:1054:7)
+        async Suite.processPendingSubtests (node:internal/test_runner/test:744:7)
+      ...
+    # Subtest: 17 农户可创建地块并自动匹配土壤
+    ok 17 - 17 农户可创建地块并自动匹配土壤
+      ---
+      duration_ms: 5.6432
+      type: 'test'
+      ...
+    # Subtest: 18 创建地块拒绝缺少必填字段
+    ok 18 - 18 创建地块拒绝缺少必填字段
+      ---
+      duration_ms: 4.2139
+      type: 'test'
+      ...
+    # Subtest: 19 创建地块拒绝零面积
+    ok 19 - 19 创建地块拒绝零面积
+      ---
+      duration_ms: 3.082
+      type: 'test'
+      ...
+    # Subtest: 20 地块列表只返回当前用户的数据
+    ok 20 - 20 地块列表只返回当前用户的数据
+      ---
+      duration_ms: 3.4387
+      type: 'test'
+      ...
+    # Subtest: 21 农户可读取自己的地块详情
+    ok 21 - 21 农户可读取自己的地块详情
+      ---
+      duration_ms: 6.095
+      type: 'test'
+      ...
+    # Subtest: 22 农户不能读取其他农户的地块详情
+    ok 22 - 22 农户不能读取其他农户的地块详情
+      ---
+      duration_ms: 3.1495
+      type: 'test'
+      ...
+    # Subtest: 23 管理员可读取其他农户地块且忽略伪造角色头
+    ok 23 - 23 管理员可读取其他农户地块且忽略伪造角色头
+      ---
+      duration_ms: 3.0632
+      type: 'test'
+      ...
+    # Subtest: 24 更新地块拒绝非正面积
+    ok 24 - 24 更新地块拒绝非正面积
+      ---
+      duration_ms: 3.2896
+      type: 'test'
+      ...
+    # Subtest: 25 农户可更新自己的地块
+    ok 25 - 25 农户可更新自己的地块
+      ---
+      duration_ms: 3.8236
+      type: 'test'
+      ...
+    # Subtest: 26 保存位置拒绝非法坐标
+    ok 26 - 26 保存位置拒绝非法坐标
+      ---
+      duration_ms: 2.5839
+      type: 'test'
+      ...
+    # Subtest: 27 农户可保存自己的地块位置
+    ok 27 - 27 农户可保存自己的地块位置
+      ---
+      duration_ms: 4.4316
+      type: 'test'
+      ...
+    # Subtest: 28 不能为他人的地块创建种植记录
+    ok 28 - 28 不能为他人的地块创建种植记录
+      ---
+      duration_ms: 3.1096
+      type: 'test'
+      ...
+    # Subtest: 29 创建种植记录拒绝非法字段
+    ok 29 - 29 创建种植记录拒绝非法字段
+      ---
+      duration_ms: 1.9894
+      type: 'test'
+      ...
+    # Subtest: 30 普通农户伪造农技角色仍不能查看待审核记录
+    ok 30 - 30 普通农户伪造农技角色仍不能查看待审核记录
+      ---
+      duration_ms: 1.8617
+      type: 'test'
+      ...
+    1..30
+not ok 1 - 核心接口：注册、鉴权、资料与地块
+  ---
+  duration_ms: 532.8086
+  type: 'suite'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:5:1'
+  failureType: 'subtestsFailed'
+  error: '7 subtests failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# Subtest: 计算相邻年度同比、首末年趋势和价格波动
+ok 2 - 计算相邻年度同比、首末年趋势和价格波动
+  ---
+  duration_ms: 2.5168
+  type: 'test'
+  ...
+# Subtest: 缺失年份不伪造同比，零基数不计算百分比，单年数据不判断趋势
+ok 3 - 缺失年份不伪造同比，零基数不计算百分比，单年数据不判断趋势
+  ---
+  duration_ms: 0.5075
+  type: 'test'
+  ...
+# Subtest: 前端展示层正确格式化同比和分析结果
+ok 4 - 前端展示层正确格式化同比和分析结果
+  ---
+  duration_ms: 0.9162
+  type: 'test'
+  ...
+# Subtest: HTTP 与数据库：同年记录聚合，并拒绝无效年份
+ok 5 - HTTP 与数据库：同年记录聚合，并拒绝无效年份
+  ---
+  duration_ms: 421.4246
+  type: 'test'
+  ...
+# Subtest: 表单：真实识别候选确认前不修改；失败和取消保留原值；重复点击只保存一次
+ok 6 - 表单：真实识别候选确认前不修改；失败和取消保留原值；重复点击只保存一次
+  ---
+  duration_ms: 2.1936
+  type: 'test'
+  ...
+# Subtest: HTTP 与 MySQL：真实文件上传识别及种植记录全流程（云端响应模拟、事务回滚）
+ok 7 - HTTP 与 MySQL：真实文件上传识别及种植记录全流程（云端响应模拟、事务回滚）
+  ---
+  duration_ms: 660.044
+  type: 'test'
+  ...
+# Subtest: 面积按唯一地块统计，同一地块的重复记录不重复累加
+ok 8 - 面积按唯一地块统计，同一地块的重复记录不重复累加
+  ---
+  duration_ms: 1.933
+  type: 'test'
+  ...
+# Subtest: 空数据返回零值，前端图表百分比和格式正确
+ok 9 - 空数据返回零值，前端图表百分比和格式正确
+  ---
+  duration_ms: 0.6486
+  type: 'test'
+  ...
+# Subtest: HTTP 与数据库：管理员统计排除未审核记录并正确去重面积
+ok 10 - HTTP 与数据库：管理员统计排除未审核记录并正确去重面积
+  ---
+  duration_ms: 458.2047
+  type: 'test'
+  ...
+# Subtest: 坐标拒绝空值和非法值，零坐标合法
+ok 11 - 坐标拒绝空值和非法值，零坐标合法
+  ---
+  duration_ms: 2.2484
+  type: 'test'
+  ...
+# Subtest: 缺失天气不变成零；北京时间日期；历史仅统计完整日
+ok 12 - 缺失天气不变成零；北京时间日期；历史仅统计完整日
+  ---
+  duration_ms: 3.0072
+  type: 'test'
+  ...
+# Subtest: 降雨、干旱、低温与霜冻规则分别触发
+ok 13 - 降雨、干旱、低温与霜冻规则分别触发
+  ---
+  duration_ms: 1.2661
+  type: 'test'
+  ...
+# Subtest: 网络错误、限流以及缓存有效期
+ok 14 - 网络错误、限流以及缓存有效期
+  ---
+  duration_ms: 1.8344
+  type: 'test'
+  ...
+# Subtest: HTTP 与数据库：位置归属、无坐标错误、天气接入（LIVE_WEATHER=1 使用真实服务）
+ok 15 - HTTP 与数据库：位置归属、无坐标错误、天气接入（LIVE_WEATHER=1 使用真实服务）
+  ---
+  duration_ms: 488.2556
+  type: 'test'
+  ...
+1..15
+# tests 44
+# suites 1
+# pass 37
+# fail 7
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 895.5513

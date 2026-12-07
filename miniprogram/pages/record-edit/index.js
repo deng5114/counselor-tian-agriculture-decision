@@ -1,4 +1,5 @@
 ﻿const { request, uploadFile } = require('../../utils/request');
+const tts = require('../../utils/tts');
 const statusLabels = { draft: '草稿', pending: '待审核', approved: '已通过', rejected: '已驳回' };
 Page({
   goBack() { wx.navigateBack({ delta: 1 }); },
@@ -165,6 +166,19 @@ Page({
     this.setData({ 'candidate.cropName': e.currentTarget.dataset.name });
   },
   candidateInput(e) { this.setData({ ['candidate.' + e.currentTarget.dataset.field]: e.detail.value }); },
+  speakCandidate() {
+    const candidate = this.data.candidate;
+    if (!candidate) return;
+    const alternatives = (this.data.recognitionAlternatives || []).map(item => `${item.name}${item.score}%`).join('，');
+    tts.speakParts([
+      '识别候选结果，请人工确认',
+      candidate.cropName ? `候选作物${candidate.cropName}` : '未识别出候选作物',
+      candidate.areaMu ? `识别面积${candidate.areaMu}亩，仅供核对` : '',
+      candidate.hasProblem && candidate.problemDescription ? `候选问题${candidate.problemDescription}` : '',
+      alternatives ? `其他候选包括${alternatives}` : '',
+      candidate.description ? `原始识别内容${candidate.description}` : ''
+    ]);
+  },
   confirmCandidate() {
     const candidate = this.data.candidate;
     if (!candidate || this.data.readonly) return;

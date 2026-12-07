@@ -29,6 +29,10 @@
   <!-- 评估结果 -->
   <block wx:if="{{result}}">
     <view class="card result-card">
+      <view class="speech-head">
+        <text class="card-title">评估结论</text>
+        <button class="speak-btn" bindtap="speakEvaluation">🔊 播报评估结论</button>
+      </view>
       <view class="verdict {{result.verdictLevel}}">
         <text class="verdict-text">{{result.verdict}}</text>
         <text class="score-badge" wx:if="{{result.score !== null}}">{{result.score}}分</text>
@@ -74,12 +78,18 @@
     </view>
 
     <view class="card" wx:if="{{result.diseasePlan.length}}">
-      <text class="card-title">🛡 病虫害预防预案（本地常见）</text>
+      <view class="speech-head">
+        <text class="card-title">🛡 病虫害预防预案（本地常见）</text>
+        <button class="speak-btn" bindtap="speakDiseasePlan">🔊 播报预案</button>
+      </view>
       <view class="disease-item" wx:for="{{result.diseasePlan}}" wx:key="*this">{{item}}</view>
     </view>
 
     <view class="card" wx:if="{{result.graftAdvice.length}}">
-      <text class="card-title">🌿 嫁接/改良建议</text>
+      <view class="speech-head">
+        <text class="card-title">🌿 嫁接/改良建议</text>
+        <button class="speak-btn" bindtap="speakGraftAdvice">🔊 播报建议</button>
+      </view>
       <view class="graft-item" wx:for="{{result.graftAdvice}}" wx:key="id">
         <text class="graft-line">{{item.rootstock}} → {{item.scion}}</text>
         <text class="graft-meta">{{item.method}} · 成活率{{item.survivalRate}}</text>

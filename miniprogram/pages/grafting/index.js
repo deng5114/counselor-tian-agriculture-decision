@@ -1,5 +1,7 @@
 ﻿const { request } = require('../../utils/request');
 
+const tts = require('../../utils/tts');
+
 const ROLE_CROPS = {
   fruit_grower: ['突尼斯软籽石榴', '沃柑', '晚熟芒果', '枇杷', '葡萄', '桃', '李', '苹果'],
   farmer:       ['番茄', '茄子', '黄瓜', '西瓜', '辣椒', '突尼斯软籽石榴'],
@@ -67,5 +69,36 @@ Page({
     } finally {
       this.setData({ loading: false });
     }
+  },
+  speakEvaluation() {
+    const result = this.data.result;
+    if (!result) return;
+    const dimensions = result.dimensions || {};
+    const notes = result.notes || {};
+    tts.speakParts([
+      `${this.data.cropName || '新品种'}引种评估`,
+      `${result.verdict || '评估完成'}${result.score !== null ? `，综合评分${result.score}分` : ''}`,
+      `${result.plotName || this.data.plotTerm}，面积${result.areaMu}亩`,
+      result.score !== null ? `气候适配${dimensions.climate}分，土壤适配${dimensions.soil}分，市场行情${dimensions.market}分，经验匹配${dimensions.experience}分，成本压力${dimensions.cost}分` : '',
+      `种植面积建议：${result.areaAdvice || '暂无'}`,
+      notes.climate,
+      notes.soil,
+      notes.market,
+      notes.experience,
+      notes.cost
+    ]);
+  },
+  speakDiseasePlan() {
+    const result = this.data.result;
+    if (!result || !result.diseasePlan || !result.diseasePlan.length) return;
+    tts.speakParts(['病虫害预防预案', ...result.diseasePlan]);
+  },
+  speakGraftAdvice() {
+    const result = this.data.result;
+    if (!result || !result.graftAdvice || !result.graftAdvice.length) return;
+    const advice = result.graftAdvice.map(item =>
+      `${item.rootstock}嫁接${item.scion}，${item.method}，成活率${item.survivalRate}，${item.advantages}`
+    );
+    tts.speakParts(['嫁接和改良建议', ...advice]);
   }
 });

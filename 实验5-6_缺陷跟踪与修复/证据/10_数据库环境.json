@@ -1,0 +1,66 @@
+{
+  "database": "agriculture_experiment_56_fresh",
+  "version": [
+    {
+      "version": "5.7.43"
+    }
+  ],
+  "columns": [
+    {
+      "COLUMN_NAME": "id",
+      "COLUMN_TYPE": "bigint(20)"
+    },
+    {
+      "COLUMN_NAME": "openid",
+      "COLUMN_TYPE": "varchar(64)"
+    },
+    {
+      "COLUMN_NAME": "nickname",
+      "COLUMN_TYPE": "varchar(50)"
+    },
+    {
+      "COLUMN_NAME": "password_hash",
+      "COLUMN_TYPE": "varchar(255)"
+    },
+    {
+      "COLUMN_NAME": "role",
+      "COLUMN_TYPE": "varchar(50)"
+    },
+    {
+      "COLUMN_NAME": "region",
+      "COLUMN_TYPE": "varchar(100)"
+    },
+    {
+      "COLUMN_NAME": "home_lat",
+      "COLUMN_TYPE": "decimal(10,7)"
+    },
+    {
+      "COLUMN_NAME": "home_lng",
+      "COLUMN_TYPE": "decimal(10,7)"
+    },
+    {
+      "COLUMN_NAME": "avatar_url",
+      "COLUMN_TYPE": "varchar(255)"
+    },
+    {
+      "COLUMN_NAME": "background_url",
+      "COLUMN_TYPE": "varchar(255)"
+    },
+    {
+      "COLUMN_NAME": "bio",
+      "COLUMN_TYPE": "varchar(1000)"
+    },
+    {
+      "COLUMN_NAME": "contact",
+      "COLUMN_TYPE": "varchar(255)"
+    },
+    {
+      "COLUMN_NAME": "created_at",
+      "COLUMN_TYPE": "datetime"
+    },
+    {
+      "COLUMN_NAME": "updated_at",
+      "COLUMN_TYPE": "datetime"
+    }
+  ]
+}

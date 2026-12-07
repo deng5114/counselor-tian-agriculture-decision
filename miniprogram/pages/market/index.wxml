@@ -45,8 +45,11 @@
 
   <view wx:if="{{analysis}}" class="card analysis-card">
     <view class="section-head">
-      <text class="section-title">年度变化分析</text>
-      <text class="period">{{analysis.period}} · {{analysis.yearCount}} 个年度</text>
+      <view>
+        <text class="section-title">年度变化分析</text>
+        <text class="period">{{analysis.period}} · {{analysis.yearCount}} 个年度</text>
+      </view>
+      <button class="speak-btn" bindtap="speakAnalysis">🔊 播报摘要</button>
     </view>
     <view class="analysis-grid">
       <view class="analysis-item">

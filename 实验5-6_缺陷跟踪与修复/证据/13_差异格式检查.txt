@@ -1,0 +1,5 @@
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'database/migrate_midterm_schema.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'database/schema.sql', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server/src/routes/plots.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'server/src/routes/reviews.js', LF will be replaced by CRLF the next time Git touches it

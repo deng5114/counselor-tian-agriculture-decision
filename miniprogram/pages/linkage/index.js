@@ -71,6 +71,13 @@ Page({
     const idx = e.currentTarget.dataset.index;
     const item = (this.data.recs[idx]) || this.data.all.find(a => a.id === e.currentTarget.dataset.id);
     if (!item) return;
-    tts.speak(`${item.name}。${item.summary}`);
+    tts.speakParts([
+      `推荐方案${item.name}，综合评分${item.score || '暂无'}分`,
+      item.summary,
+      `每亩成本${item.costPerMu}元，预计总成本${item.estimatedTotalCost}元，适合${item.experienceLevel}经验`,
+      item.reasons && item.reasons.length ? `推荐理由：${item.reasons.join('；')}` : '',
+      item.successFactors ? `成功关键：${item.successFactors}` : '',
+      item.exampleRegion ? `参考地区：${item.exampleRegion}` : ''
+    ]);
   }
 });

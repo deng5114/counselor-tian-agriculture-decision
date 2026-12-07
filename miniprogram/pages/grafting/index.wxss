@@ -148,6 +148,30 @@
   margin-bottom: 16rpx;
 }
 
+.speech-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16rpx;
+  margin-bottom: 16rpx;
+}
+
+.speech-head .card-title { flex: 1; margin-bottom: 0; }
+
+.speak-btn {
+  flex-shrink: 0;
+  min-width: 176rpx;
+  height: 58rpx;
+  line-height: 58rpx;
+  padding: 0 18rpx;
+  margin: 0;
+  border: 1rpx solid #2f855a;
+  border-radius: 30rpx;
+  color: #2f855a;
+  background: #f0fff4;
+  font-size: 23rpx;
+}
+
 .disease-item {
   font-size: 25rpx;
   color: #4a5d4a;

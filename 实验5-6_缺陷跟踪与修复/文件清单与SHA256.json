@@ -1,0 +1,122 @@
+[
+  {
+    "path": "00_提交与复现说明.md",
+    "bytes": 4167,
+    "sha256": "5333481e417bfe331a7c5215943c02f0eecd9639bb866ce7abd8ff9686209c86"
+  },
+  {
+    "path": "01_项目初稿说明.md",
+    "bytes": 2513,
+    "sha256": "adff25978c86630feea177a6ec3f8124e70247044c7db79f2160c33ab830a28a"
+  },
+  {
+    "path": "02_测试用例设计与执行记录.md",
+    "bytes": 39888,
+    "sha256": "397bbcf2bcdca0457da8f9ea6c39a5e9770d95f0702fec194aed2c959611e849"
+  },
+  {
+    "path": "03_缺陷跟踪与修复记录.md",
+    "bytes": 8893,
+    "sha256": "3d6231ec82b9b40866fd0aeecafc5160096f01bd92477eebf7fcb4534eb4b0bb"
+  },
+  {
+    "path": "测试执行台账.json",
+    "bytes": 41786,
+    "sha256": "a992b208a57415ad8875fc855359c90edc75d7664c35bcd005f6cd663c305ef8"
+  },
+  {
+    "path": "第5和6次实验报告.docx",
+    "bytes": 48113,
+    "sha256": "b6247cfe3bb070eeda1ca6976723fb5783152c5914cd55dec686cf5b3cb47fa4"
+  },
+  {
+    "path": "第5和6次实验报告.pdf",
+    "bytes": 637095,
+    "sha256": "2a88c1cc59c26b2969a2f68ec46a35fd12e295159432c9b6a41aa5ad074e0453"
+  },
+  {
+    "path": "证据/01_原有测试_沙箱环境.txt",
+    "bytes": 16901,
+    "sha256": "fbb030f3792a9792e98df072f6537624e697be430147fd60032062354c5228af"
+  },
+  {
+    "path": "证据/02_原有测试_基线.txt",
+    "bytes": 16963,
+    "sha256": "95dd3b93bef83d4f3102e0236c986515b6d5784d2995748c33a403660ab0dc32"
+  },
+  {
+    "path": "证据/03_隔离数据库初始化.txt",
+    "bytes": 65,
+    "sha256": "98b51c0a9bd72b54576330de4ca67b9b959afd3cee5cd4ed2644356de569dfdc"
+  },
+  {
+    "path": "证据/04_原有测试_隔离数据库修复前.txt",
+    "bytes": 15782,
+    "sha256": "bab43037afd6028beb78fd5aa4234a014918ddaa41cdd506f957a7b2d1743167"
+  },
+  {
+    "path": "证据/05_新增用例_修复前.txt",
+    "bytes": 26533,
+    "sha256": "18a29f9e66bf2a86bfb04d3f075a6e122ac721bfb64cec1685b526bbb0b3b4c4"
+  },
+  {
+    "path": "证据/06_数据库迁移.txt",
+    "bytes": 27,
+    "sha256": "2eaba59c965007ca77a3915cac2d5128eb0dd857f6c58bb1c85cbc1798a71656"
+  },
+  {
+    "path": "证据/07_完整回归测试.txt",
+    "bytes": 14645,
+    "sha256": "a9ab47d4b07417184fd67bf3f7953e0657e6e37462268f73769e6ee44f649814"
+  },
+  {
+    "path": "证据/08_修复后全新安装.txt",
+    "bytes": 65,
+    "sha256": "98b51c0a9bd72b54576330de4ca67b9b959afd3cee5cd4ed2644356de569dfdc"
+  },
+  {
+    "path": "证据/09_全新安装回归测试.txt",
+    "bytes": 14647,
+    "sha256": "2642a49de669b02a985a6a2294d45ca91566aadc190ddaf9a429bac39c7f2915"
+  },
+  {
+    "path": "证据/10_数据库环境.json",
+    "bytes": 1264,
+    "sha256": "cb09399eaadf7139f6d47ef96552ff176461347240addb07950abb49ca3672c7"
+  },
+  {
+    "path": "证据/11_JavaScript语法检查.json",
+    "bytes": 4745,
+    "sha256": "ab8e2d5a666c6c1fe10ed4c3991862722a8883f6c18a08f9e39f92e965c9a7ef"
+  },
+  {
+    "path": "证据/12_环境清理.txt",
+    "bytes": 99,
+    "sha256": "3d046d67d7474bc8d4d1b8c1db577dc6239980284947b6076e30a5598e93c53e"
+  },
+  {
+    "path": "证据/13_差异格式检查.txt",
+    "bytes": 587,
+    "sha256": "afd455109699f95566883acdbc6aeddbc6ad976b029d28dd37c17219c611006a"
+  },
+  {
+    "path": "证据/修复差异.patch",
+    "bytes": 14879,
+    "sha256": "bc8f9b4235a2050fb1b9d8faec23571ff5ed07887b569e41fb6e44ade97882f4"
+  },
+  {
+    "path": "证据/实验要求.jpg",
+    "bytes": 392492,
+    "sha256": "9d4c833578b41d5a50b9d58fb3462e9d1836e0b642ee9724c4d1d1658165befe"
+  },
+  {
+    "path": "项目初稿_修复前.zip",
+    "bytes": 7131777,
+    "sha256": "a12a20a729bbcefad9b132dfe9b76cc61bcfad90f5da5f0ce82c651925ae5a86"
+  },
+  {
+    "path": "项目源码_修复后.zip",
+    "bytes": 7498557,
+    "sha256": "1f911024de83f42c85ad4aa7ed034743d5905b08b9894dd6f53dfae983ac78a5"
+  }
+]

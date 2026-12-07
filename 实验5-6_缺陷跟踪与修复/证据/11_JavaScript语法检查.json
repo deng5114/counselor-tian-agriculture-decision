@@ -1,0 +1,242 @@
+[
+  {
+    "file": "server/test\\weather.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/test\\statistics.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/test\\records-recognition.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/test\\market.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/test\\experiment-plot-ui.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/test\\experiment-defects.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/test\\core-api.test.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\services\\weather.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\services\\statistics.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\services\\soil.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\services\\recommendation.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\services\\recognition.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\services\\market-analysis.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\services\\disaster.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\utils\\voice.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\utils\\tts.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\utils\\statistics.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\utils\\request.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\utils\\market.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\utils\\location.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\weather.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\tts.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\statistics.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\reviews.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\records.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\recommendations.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\recognition.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\profile.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\plots.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\market.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\linkage.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\linkage-cases.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\health.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\grafting.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\disasters.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\crops.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\auth.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\routes\\ai.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\password.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\middleware\\auth.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\db.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\config.js",
+    "exitCode": 0
+  },
+  {
+    "file": "server/src\\app.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\review\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\login\\region-data.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\login\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\records\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\disaster\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\admin\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\app.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\linkage\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\plots\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\record-edit\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\ai\\chat.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\farmer\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\plot\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\grafting\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\recommendation\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\profile\\index.js",
+    "exitCode": 0
+  },
+  {
+    "file": "miniprogram\\pages\\market\\index.js",
+    "exitCode": 0
+  }
+]

@@ -1,5 +1,6 @@
 // 语音播报工具：调用后端 TTS 接口，播放 mp3
 let currentAudio = null;
+const MAX_SPEECH_LENGTH = 200;
 
 function stopPlay() {
   if (currentAudio) {
@@ -23,7 +24,7 @@ async function speak(text) {
     const data = await request({
       url: '/api/tts',
       method: 'POST',
-      data: { text: String(text).slice(0, 200) }
+      data: { text: String(text).slice(0, MAX_SPEECH_LENGTH) }
     });
     wx.hideLoading();
     if (!data || !data.audio) throw new Error('无音频数据');
@@ -47,4 +48,23 @@ async function speak(text) {
   }
 }
 
-module.exports = { speak, stopPlay };
+// 按完整语句拼接播报摘要，避免超过后端限制后在半句话中间截断。
+function joinSpeechParts(parts, maxLength = MAX_SPEECH_LENGTH) {
+  const limit = Math.max(1, Number(maxLength) || MAX_SPEECH_LENGTH);
+  let output = '';
+  for (const value of parts || []) {
+    const part = String(value || '').trim();
+    if (!part) continue;
+    const normalized = /[。！？]$/.test(part) ? part : `${part}。`;
+    if (!output && normalized.length > limit) return normalized.slice(0, limit);
+    if ((output + normalized).length > limit) break;
+    output += normalized;
+  }
+  return output;
+}
+
+function speakParts(parts) {
+  return speak(joinSpeechParts(parts));
+}
+
+module.exports = { speak, speakParts, joinSpeechParts, stopPlay };

@@ -8,6 +8,20 @@ CREATE PROCEDURE migrate_midterm_schema()
 BEGIN
   IF NOT EXISTS (
     SELECT 1 FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'home_lat'
+  ) THEN
+    ALTER TABLE users ADD COLUMN home_lat DECIMAL(10,7) NULL AFTER region;
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'home_lng'
+  ) THEN
+    ALTER TABLE users ADD COLUMN home_lng DECIMAL(10,7) NULL AFTER home_lat;
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM information_schema.COLUMNS
     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'password_hash'
   ) THEN
     ALTER TABLE users ADD COLUMN password_hash VARCHAR(255) NOT NULL DEFAULT '' AFTER nickname;

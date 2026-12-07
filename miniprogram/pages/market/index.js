@@ -1,6 +1,7 @@
 ﻿const { request } = require('../../utils/request');
 const { METRICS, numberText, presentRows, presentAnalysis } = require('../../utils/market');
 const voice = require('../../utils/voice');
+const tts = require('../../utils/tts');
 
 const ROLE_MARKET = {
   farmer:      { defaultCrop: '玉米',   label: '作物', hot: ['玉米', '小麦', '水稻', '番茄', '蔬菜'] },
@@ -92,6 +93,22 @@ Page({
     const config = METRICS[metric];
     if (!config || metric === this.data.metric) return;
     this.setData({ metric, chartTitle: config.title, chartUnit: config.unit }, () => this.drawChart());
+  },
+  speakAnalysis() {
+    const analysis = this.data.analysis;
+    if (!analysis) {
+      wx.showToast({ title: '暂无可播报的行情分析', icon: 'none' });
+      return;
+    }
+    tts.speakParts([
+      `${this.data.region}${this.data.cropName}市场行情摘要，统计期间${analysis.period}`,
+      `价格趋势${analysis.trendText}，首末年变化${analysis.overallChangeText}`,
+      `年度均价${analysis.averageText}元每公斤`,
+      `价格区间${analysis.rangeText}元每公斤`,
+      `价格波动${analysis.volatilityText}`,
+      `产量首末年变化${analysis.outputChangeText}`,
+      `种植面积首末年变化${analysis.areaChangeText}`
+    ]);
   },
   drawChart() {
     if (!this.data.rows.length) return;

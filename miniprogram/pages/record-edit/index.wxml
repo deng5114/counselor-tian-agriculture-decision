@@ -24,7 +24,10 @@
       <image wx:if="{{imagePreview}}" class="recognition-preview" src="{{imagePreview}}" mode="aspectFill"></image>
       <view wx:if="{{recognitionMessage}}" class="notice">{{recognitionMessage}}</view>
       <view wx:if="{{candidate}}" class="candidate">
-        <text class="section-title">候选结果，请确认</text>
+        <view class="candidate-head">
+          <text class="section-title">候选结果，请确认</text>
+          <button class="candidate-speak-btn" bindtap="speakCandidate">🔊 播报候选</button>
+        </view>
         <view>{{candidate.description}}</view>
         <view wx:if="{{recognitionAlternatives.length}}" class="alternatives">
           <text class="field-label">其他识别候选</text>

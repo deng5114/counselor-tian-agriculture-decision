@@ -1,0 +1,431 @@
+TAP version 13
+# Subtest: 核心接口：注册、鉴权、资料与地块
+    # Subtest: 01 健康检查返回运行状态
+    not ok 1 - 01 健康检查返回运行状态
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:78:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 02 私有健康检查拒绝未登录请求
+    not ok 2 - 02 私有健康检查拒绝未登录请求
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:84:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 03 私有健康检查拒绝非法用户标识
+    not ok 3 - 03 私有健康检查拒绝非法用户标识
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:89:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 04 可获取完整角色选项
+    not ok 4 - 04 可获取完整角色选项
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:94:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 05 注册拒绝空昵称
+    not ok 5 - 05 注册拒绝空昵称
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:101:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 06 注册拒绝空角色
+    not ok 6 - 06 注册拒绝空角色
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:106:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 07 注册拒绝过短密码
+    not ok 7 - 07 注册拒绝过短密码
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:111:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 08 注册成功仅返回演示用户标识
+    not ok 8 - 08 注册成功仅返回演示用户标识
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:116:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 09 注册拒绝重复昵称
+    not ok 9 - 09 注册拒绝重复昵称
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:126:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 10 登录要求昵称
+    not ok 10 - 10 登录要求昵称
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:134:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 11 登录要求密码
+    not ok 11 - 11 登录要求密码
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:139:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 12 登录不存在的账号返回 404
+    not ok 12 - 12 登录不存在的账号返回 404
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:144:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 13 登录拒绝错误密码
+    not ok 13 - 13 登录拒绝错误密码
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:149:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 14 登录成功返回用户资料和用户标识
+    not ok 14 - 14 登录成功返回用户资料和用户标识
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:154:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 15 已登录用户可读取个人资料
+    not ok 15 - 15 已登录用户可读取个人资料
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:161:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 16 已登录用户可更新个人资料
+    not ok 16 - 16 已登录用户可更新个人资料
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:168:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 17 农户可创建地块并自动匹配土壤
+    not ok 17 - 17 农户可创建地块并自动匹配土壤
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:179:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 18 创建地块拒绝缺少必填字段
+    not ok 18 - 18 创建地块拒绝缺少必填字段
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:191:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 19 创建地块拒绝零面积
+    not ok 19 - 19 创建地块拒绝零面积
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:196:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 20 地块列表只返回当前用户的数据
+    not ok 20 - 20 地块列表只返回当前用户的数据
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:201:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 21 农户可读取自己的地块详情
+    not ok 21 - 21 农户可读取自己的地块详情
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:208:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 22 农户不能读取其他农户的地块详情
+    not ok 22 - 22 农户不能读取其他农户的地块详情
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:214:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 23 管理员可读取其他农户地块且忽略伪造角色头
+    not ok 23 - 23 管理员可读取其他农户地块且忽略伪造角色头
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:219:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 24 更新地块拒绝非正面积
+    not ok 24 - 24 更新地块拒绝非正面积
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:225:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 25 农户可更新自己的地块
+    not ok 25 - 25 农户可更新自己的地块
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:230:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 26 保存位置拒绝非法坐标
+    not ok 26 - 26 保存位置拒绝非法坐标
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:242:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 27 农户可保存自己的地块位置
+    not ok 27 - 27 农户可保存自己的地块位置
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:249:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 28 不能为他人的地块创建种植记录
+    not ok 28 - 28 不能为他人的地块创建种植记录
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:257:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 29 创建种植记录拒绝非法字段
+    not ok 29 - 29 创建种植记录拒绝非法字段
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:264:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    # Subtest: 30 普通农户伪造农技角色仍不能查看待审核记录
+    not ok 30 - 30 普通农户伪造农技角色仍不能查看待审核记录
+      ---
+      duration_ms: 0
+      type: 'test'
+      location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:271:3'
+      failureType: 'cancelledByParent'
+      error: 'test did not finish before its parent and was cancelled'
+      code: 'ERR_TEST_FAILURE'
+      ...
+    1..30
+not ok 1 - 核心接口：注册、鉴权、资料与地块
+  ---
+  duration_ms: 8.2843
+  type: 'suite'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\core-api.test.js:5:1'
+  failureType: 'hookFailed'
+  error: 'connect EACCES 127.0.0.1:3306'
+  code: 'EACCES'
+  stack: |-
+    TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+  ...
+# Subtest: 计算相邻年度同比、首末年趋势和价格波动
+ok 2 - 计算相邻年度同比、首末年趋势和价格波动
+  ---
+  duration_ms: 2.7326
+  type: 'test'
+  ...
+# Subtest: 缺失年份不伪造同比，零基数不计算百分比，单年数据不判断趋势
+ok 3 - 缺失年份不伪造同比，零基数不计算百分比，单年数据不判断趋势
+  ---
+  duration_ms: 0.4484
+  type: 'test'
+  ...
+# Subtest: 前端展示层正确格式化同比和分析结果
+ok 4 - 前端展示层正确格式化同比和分析结果
+  ---
+  duration_ms: 0.6635
+  type: 'test'
+  ...
+# Subtest: HTTP 与数据库：同年记录聚合，并拒绝无效年份
+not ok 5 - HTTP 与数据库：同年记录聚合，并拒绝无效年份
+  ---
+  duration_ms: 501.3534
+  type: 'test'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\market.test.js:52:1'
+  failureType: 'testCodeFailure'
+  error: 'connect EACCES 127.0.0.1:3306'
+  code: 'EACCES'
+  stack: |-
+    TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+  ...
+# Subtest: 表单：真实识别候选确认前不修改；失败和取消保留原值；重复点击只保存一次
+ok 6 - 表单：真实识别候选确认前不修改；失败和取消保留原值；重复点击只保存一次
+  ---
+  duration_ms: 2.1461
+  type: 'test'
+  ...
+# Subtest: HTTP 与 MySQL：真实文件上传识别及种植记录全流程（云端响应模拟、事务回滚）
+not ok 7 - HTTP 与 MySQL：真实文件上传识别及种植记录全流程（云端响应模拟、事务回滚）
+  ---
+  duration_ms: 506.9887
+  type: 'test'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\records-recognition.test.js:54:1'
+  failureType: 'testCodeFailure'
+  error: 'connect EACCES 127.0.0.1:3306'
+  code: 'EACCES'
+  stack: |-
+    TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+  ...
+# Subtest: 面积按唯一地块统计，同一地块的重复记录不重复累加
+ok 8 - 面积按唯一地块统计，同一地块的重复记录不重复累加
+  ---
+  duration_ms: 1.3772
+  type: 'test'
+  ...
+# Subtest: 空数据返回零值，前端图表百分比和格式正确
+ok 9 - 空数据返回零值，前端图表百分比和格式正确
+  ---
+  duration_ms: 0.4456
+  type: 'test'
+  ...
+# Subtest: HTTP 与数据库：管理员统计排除未审核记录并正确去重面积
+not ok 10 - HTTP 与数据库：管理员统计排除未审核记录并正确去重面积
+  ---
+  duration_ms: 490.4581
+  type: 'test'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\statistics.test.js:43:1'
+  failureType: 'testCodeFailure'
+  error: 'connect EACCES 127.0.0.1:3306'
+  code: 'EACCES'
+  stack: |-
+    TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+  ...
+# Subtest: 坐标拒绝空值和非法值，零坐标合法
+ok 11 - 坐标拒绝空值和非法值，零坐标合法
+  ---
+  duration_ms: 1.8279
+  type: 'test'
+  ...
+# Subtest: 缺失天气不变成零；北京时间日期；历史仅统计完整日
+ok 12 - 缺失天气不变成零；北京时间日期；历史仅统计完整日
+  ---
+  duration_ms: 2.7023
+  type: 'test'
+  ...
+# Subtest: 降雨、干旱、低温与霜冻规则分别触发
+ok 13 - 降雨、干旱、低温与霜冻规则分别触发
+  ---
+  duration_ms: 0.757
+  type: 'test'
+  ...
+# Subtest: 网络错误、限流以及缓存有效期
+ok 14 - 网络错误、限流以及缓存有效期
+  ---
+  duration_ms: 1.1199
+  type: 'test'
+  ...
+# Subtest: HTTP 与数据库：位置归属、无坐标错误、天气接入（LIVE_WEATHER=1 使用真实服务）
+not ok 15 - HTTP 与数据库：位置归属、无坐标错误、天气接入（LIVE_WEATHER=1 使用真实服务）
+  ---
+  duration_ms: 293.7194
+  type: 'test'
+  location: 'E:\\软件测试\\Counselor Tian\\server\\test\\weather.test.js:55:1'
+  failureType: 'testCodeFailure'
+  error: 'connect EACCES 127.0.0.1:3306'
+  code: 'EACCES'
+  stack: |-
+    TCPConnectWrap.afterConnect [as oncomplete] (node:net:1637:16)
+  ...
+1..15
+# tests 44
+# suites 1
+# pass 10
+# fail 4
+# cancelled 30
+# skipped 0
+# todo 0
+# duration_ms 640.135

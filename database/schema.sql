@@ -11,6 +11,8 @@ CREATE TABLE users (
   password_hash VARCHAR(255) NOT NULL DEFAULT '',
   role VARCHAR(50) NOT NULL DEFAULT 'farmer',
   region VARCHAR(100) NOT NULL,
+  home_lat DECIMAL(10,7) NULL,
+  home_lng DECIMAL(10,7) NULL,
   avatar_url VARCHAR(255) NOT NULL DEFAULT '',
   background_url VARCHAR(255) NOT NULL DEFAULT '',
   bio VARCHAR(1000) NOT NULL DEFAULT '',

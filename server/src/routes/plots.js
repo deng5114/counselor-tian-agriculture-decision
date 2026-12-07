@@ -6,11 +6,34 @@ const { soilByRegion } = require('../services/soil');
 const router = express.Router();
 const { coordinates } = require('../services/weather');
 
+function validatePlot({ name, region, areaMu, latitude, longitude }) {
+  const validText = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 100;
+  if (!validText(name) || !validText(region)) {
+    throw Object.assign(new Error('地块名称和区域必须为1至100字的非空文本'), { statusCode: 400 });
+  }
+  const area = Number(areaMu);
+  if (!['number', 'string'].includes(typeof areaMu) || String(areaMu).trim() === '' ||
+      !Number.isFinite(area) || area < 0.01 || area > 99999999.99 ||
+      Math.abs(area * 100 - Math.round(area * 100)) > 0.00001) {
+    throw Object.assign(new Error('面积必须为0.01至99999999.99之间的数值，最多两位小数'), { statusCode: 400 });
+  }
+  return latitude == null && longitude == null ? { latitude: null, longitude: null } : coordinates(latitude, longitude);
+}
+
+function plotError(error, res, next) {
+  if (error.statusCode === 400) return res.status(400).json({ code: 400, message: error.message, data: null });
+  next(error);
+}
+
 router.delete('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
   try {
-    await pool.execute('DELETE FROM plots WHERE id = ? AND user_id = ?', [req.params.id, req.user.id]);
+    const [result] = await pool.execute('DELETE FROM plots WHERE id = ? AND user_id = ?', [req.params.id, req.user.id]);
+    if (!result.affectedRows) return res.status(404).json({ code: 404, message: '地块不存在或无权访问', data: null });
     res.json({ code: 0, message: '已删除', data: null });
-  } catch (e) { next(e); }
+  } catch (e) {
+    if (e.code === 'ER_ROW_IS_REFERENCED_2') return res.status(409).json({ code: 409, message: '地块已有种植记录，不能删除', data: null });
+    next(e);
+  }
 });
 
 router.put('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
@@ -19,7 +42,7 @@ router.put('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock',
     if (!owned.length) return res.status(404).json({ code: 404, message: '地块不存在或无权访问', data: null });
     const old = owned[0];
     const { name = old.name, cropName = old.crop_name, areaMu = old.area_mu, soilType, region = old.region, latitude = old.latitude, longitude = old.longitude } = req.body || {};
-    if (Number(areaMu) <= 0) return res.status(400).json({ code: 400, message: '面积必须大于0', data: null });
+    const location = validatePlot({ name, region, areaMu, latitude, longitude });
 
     let finalSoil = soilType || old.soil_type;
     if (soilType === '') {
@@ -29,11 +52,11 @@ router.put('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock',
 
     await pool.execute(
       `UPDATE plots SET name=?, crop_name=?, area_mu=?, soil_type=?, region=?, latitude=?, longitude=? WHERE id=? AND user_id=?`,
-      [name, String(cropName).slice(0,50), Number(areaMu), finalSoil, region, latitude, longitude, req.params.id, req.user.id]
+      [name.trim(), String(cropName).slice(0,50), Number(areaMu), finalSoil, region.trim(), location.latitude, location.longitude, req.params.id, req.user.id]
     );
     const [rows] = await pool.execute('SELECT * FROM plots WHERE id = ?', [req.params.id]);
     res.json({ code: 0, message: '地块已更新', data: rows[0] });
-  } catch (error) { next(error); }
+  } catch (error) { plotError(error, res, next); }
 });
 
 router.put('/:id/location', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
@@ -53,9 +76,7 @@ router.post('/', requireLogin, requireRole('farmer','fish_farmer','livestock','p
   try {
     const { name, cropName = '', areaMu, soilType, region, latitude = null, longitude = null } = req.body || {};
 
-    if (!name || !region || areaMu === undefined || Number(areaMu) <= 0) {
-      return res.status(400).json({ code: 400, message: '地块名称、面积和区域不能为空，面积必须大于0', data: null });
-    }
+    const location = validatePlot({ name, region, areaMu, latitude, longitude });
 
     // 土壤类型：用户没填就按省份自动查（中国土壤地理分布）
     let finalSoil = soilType;
@@ -69,13 +90,13 @@ router.post('/', requireLogin, requireRole('farmer','fish_farmer','livestock','p
     const [result] = await pool.execute(
       `INSERT INTO plots (user_id, name, crop_name, area_mu, soil_type, region, latitude, longitude)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
-      [req.user.id, name, String(cropName).slice(0, 50), Number(areaMu), finalSoil, region, latitude, longitude]
+      [req.user.id, name.trim(), String(cropName).slice(0, 50), Number(areaMu), finalSoil, region.trim(), location.latitude, location.longitude]
     );
 
     const [rows] = await pool.execute('SELECT * FROM plots WHERE id = ?', [result.insertId]);
     res.status(201).json({ code: 0, message: '创建地块成功', data: { ...rows[0], soil_source: soilSource } });
   } catch (error) {
-    next(error);
+    plotError(error, res, next);
   }
 });
 

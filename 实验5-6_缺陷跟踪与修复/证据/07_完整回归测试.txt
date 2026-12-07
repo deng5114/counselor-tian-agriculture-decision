@@ -1,0 +1,472 @@
+TAP version 13
+# Subtest: 核心接口：注册、鉴权、资料与地块
+    # Subtest: 01 健康检查返回运行状态
+    ok 1 - 01 健康检查返回运行状态
+      ---
+      duration_ms: 48.6179
+      type: 'test'
+      ...
+    # Subtest: 02 私有健康检查拒绝未登录请求
+    ok 2 - 02 私有健康检查拒绝未登录请求
+      ---
+      duration_ms: 6.7307
+      type: 'test'
+      ...
+    # Subtest: 03 私有健康检查拒绝非法用户标识
+    ok 3 - 03 私有健康检查拒绝非法用户标识
+      ---
+      duration_ms: 4.0662
+      type: 'test'
+      ...
+    # Subtest: 04 可获取完整角色选项
+    ok 4 - 04 可获取完整角色选项
+      ---
+      duration_ms: 3.8759
+      type: 'test'
+      ...
+    # Subtest: 05 注册拒绝空昵称
+    ok 5 - 05 注册拒绝空昵称
+      ---
+      duration_ms: 18.927
+      type: 'test'
+      ...
+    # Subtest: 06 注册拒绝空角色
+    ok 6 - 06 注册拒绝空角色
+      ---
+      duration_ms: 4.692
+      type: 'test'
+      ...
+    # Subtest: 07 注册拒绝过短密码
+    ok 7 - 07 注册拒绝过短密码
+      ---
+      duration_ms: 4.6119
+      type: 'test'
+      ...
+    # Subtest: 08 注册成功仅返回演示用户标识
+    ok 8 - 08 注册成功仅返回演示用户标识
+      ---
+      duration_ms: 75.4182
+      type: 'test'
+      ...
+    # Subtest: 09 注册拒绝重复昵称
+    ok 9 - 09 注册拒绝重复昵称
+      ---
+      duration_ms: 6.6967
+      type: 'test'
+      ...
+    # Subtest: 10 登录要求昵称
+    ok 10 - 10 登录要求昵称
+      ---
+      duration_ms: 5.3224
+      type: 'test'
+      ...
+    # Subtest: 11 登录要求密码
+    ok 11 - 11 登录要求密码
+      ---
+      duration_ms: 3.9849
+      type: 'test'
+      ...
+    # Subtest: 12 登录不存在的账号返回 404
+    ok 12 - 12 登录不存在的账号返回 404
+      ---
+      duration_ms: 5.4261
+      type: 'test'
+      ...
+    # Subtest: 13 登录拒绝错误密码
+    ok 13 - 13 登录拒绝错误密码
+      ---
+      duration_ms: 70.4859
+      type: 'test'
+      ...
+    # Subtest: 14 登录成功返回用户资料和用户标识
+    ok 14 - 14 登录成功返回用户资料和用户标识
+      ---
+      duration_ms: 50.1062
+      type: 'test'
+      ...
+    # Subtest: 15 已登录用户可读取个人资料
+    ok 15 - 15 已登录用户可读取个人资料
+      ---
+      duration_ms: 4.1958
+      type: 'test'
+      ...
+    # Subtest: 16 已登录用户可更新个人资料
+    ok 16 - 16 已登录用户可更新个人资料
+      ---
+      duration_ms: 4.5698
+      type: 'test'
+      ...
+    # Subtest: 17 农户可创建地块并自动匹配土壤
+    ok 17 - 17 农户可创建地块并自动匹配土壤
+      ---
+      duration_ms: 4.7742
+      type: 'test'
+      ...
+    # Subtest: 18 创建地块拒绝缺少必填字段
+    ok 18 - 18 创建地块拒绝缺少必填字段
+      ---
+      duration_ms: 2.6806
+      type: 'test'
+      ...
+    # Subtest: 19 创建地块拒绝零面积
+    ok 19 - 19 创建地块拒绝零面积
+      ---
+      duration_ms: 4.7375
+      type: 'test'
+      ...
+    # Subtest: 20 地块列表只返回当前用户的数据
+    ok 20 - 20 地块列表只返回当前用户的数据
+      ---
+      duration_ms: 2.8297
+      type: 'test'
+      ...
+    # Subtest: 21 农户可读取自己的地块详情
+    ok 21 - 21 农户可读取自己的地块详情
+      ---
+      duration_ms: 3.4664
+      type: 'test'
+      ...
+    # Subtest: 22 农户不能读取其他农户的地块详情
+    ok 22 - 22 农户不能读取其他农户的地块详情
+      ---
+      duration_ms: 2.2462
+      type: 'test'
+      ...
+    # Subtest: 23 管理员可读取其他农户地块且忽略伪造角色头
+    ok 23 - 23 管理员可读取其他农户地块且忽略伪造角色头
+      ---
+      duration_ms: 2.3846
+      type: 'test'
+      ...
+    # Subtest: 24 更新地块拒绝非正面积
+    ok 24 - 24 更新地块拒绝非正面积
+      ---
+      duration_ms: 3.3303
+      type: 'test'
+      ...
+    # Subtest: 25 农户可更新自己的地块
+    ok 25 - 25 农户可更新自己的地块
+      ---
+      duration_ms: 3.6063
+      type: 'test'
+      ...
+    # Subtest: 26 保存位置拒绝非法坐标
+    ok 26 - 26 保存位置拒绝非法坐标
+      ---
+      duration_ms: 2.2355
+      type: 'test'
+      ...
+    # Subtest: 27 农户可保存自己的地块位置
+    ok 27 - 27 农户可保存自己的地块位置
+      ---
+      duration_ms: 2.5636
+      type: 'test'
+      ...
+    # Subtest: 28 不能为他人的地块创建种植记录
+    ok 28 - 28 不能为他人的地块创建种植记录
+      ---
+      duration_ms: 2.7473
+      type: 'test'
+      ...
+    # Subtest: 29 创建种植记录拒绝非法字段
+    ok 29 - 29 创建种植记录拒绝非法字段
+      ---
+      duration_ms: 2.3748
+      type: 'test'
+      ...
+    # Subtest: 30 普通农户伪造农技角色仍不能查看待审核记录
+    ok 30 - 30 普通农户伪造农技角色仍不能查看待审核记录
+      ---
+      duration_ms: 2.3874
+      type: 'test'
+      ...
+    1..30
+ok 1 - 核心接口：注册、鉴权、资料与地块
+  ---
+  duration_ms: 475.4412
+  type: 'suite'
+  ...
+# Subtest: 实验5和6 缺陷复现与回归
+    # Subtest: EXP-01 初始化包含用户经纬度字段
+    ok 1 - EXP-01 初始化包含用户经纬度字段
+      ---
+      duration_ms: 9.046
+      type: 'test'
+      ...
+    # Subtest: EXP-02 新增地块拒绝非法面积 "abc"
+    ok 2 - EXP-02 新增地块拒绝非法面积 "abc"
+      ---
+      duration_ms: 66.1249
+      type: 'test'
+      ...
+    # Subtest: EXP-03 新增地块拒绝非法面积 true
+    ok 3 - EXP-03 新增地块拒绝非法面积 true
+      ---
+      duration_ms: 8.1979
+      type: 'test'
+      ...
+    # Subtest: EXP-04 新增地块拒绝非法面积 100000000
+    ok 4 - EXP-04 新增地块拒绝非法面积 100000000
+      ---
+      duration_ms: 5.5132
+      type: 'test'
+      ...
+    # Subtest: EXP-05 新增地块拒绝非法面积 0.001
+    ok 5 - EXP-05 新增地块拒绝非法面积 0.001
+      ---
+      duration_ms: 4.4349
+      type: 'test'
+      ...
+    # Subtest: EXP-06 修改地块拒绝非数值面积且原数据不变
+    ok 6 - EXP-06 修改地块拒绝非数值面积且原数据不变
+      ---
+      duration_ms: 13.6646
+      type: 'test'
+      ...
+    # Subtest: EXP-07 新增地块拒绝空白名称
+    ok 7 - EXP-07 新增地块拒绝空白名称
+      ---
+      duration_ms: 5.164
+      type: 'test'
+      ...
+    # Subtest: EXP-08 修改地块拒绝空白区域
+    ok 8 - EXP-08 修改地块拒绝空白区域
+      ---
+      duration_ms: 5.2791
+      type: 'test'
+      ...
+    # Subtest: EXP-09 新增地块拒绝越界纬度
+    ok 9 - EXP-09 新增地块拒绝越界纬度
+      ---
+      duration_ms: 4.4811
+      type: 'test'
+      ...
+    # Subtest: EXP-10 修改地块拒绝越界经度
+    ok 10 - EXP-10 修改地块拒绝越界经度
+      ---
+      duration_ms: 8.9624
+      type: 'test'
+      ...
+    # Subtest: EXP-11 新增地块拒绝只提供一个坐标
+    ok 11 - EXP-11 新增地块拒绝只提供一个坐标
+      ---
+      duration_ms: 5.775
+      type: 'test'
+      ...
+    # Subtest: EXP-12 合法零坐标和面积下界可以保存
+    ok 12 - EXP-12 合法零坐标和面积下界可以保存
+      ---
+      duration_ms: 7.0087
+      type: 'test'
+      ...
+    # Subtest: EXP-13 不提供坐标可保存为空
+    ok 13 - EXP-13 不提供坐标可保存为空
+      ---
+      duration_ms: 5.4274
+      type: 'test'
+      ...
+    # Subtest: EXP-14 删除不存在的地块返回404
+    ok 14 - EXP-14 删除不存在的地块返回404
+      ---
+      duration_ms: 4.3128
+      type: 'test'
+      ...
+    # Subtest: EXP-15 删除他人地块返回404并保留数据
+    ok 15 - EXP-15 删除他人地块返回404并保留数据
+      ---
+      duration_ms: 5.6995
+      type: 'test'
+      ...
+    # Subtest: EXP-16 删除已有种植记录的地块返回409
+    ok 16 - EXP-16 删除已有种植记录的地块返回409
+      ---
+      duration_ms: 10.7814
+      type: 'test'
+      ...
+    # Subtest: EXP-17 删除自己的空地块成功且重复删除返回404
+    ok 17 - EXP-17 删除自己的空地块成功且重复删除返回404
+      ---
+      duration_ms: 8.6788
+      type: 'test'
+      ...
+    # Subtest: EXP-18 两名审核员同时审核仅一次成功且仅一条审计
+    ok 18 - EXP-18 两名审核员同时审核仅一次成功且仅一条审计
+      ---
+      duration_ms: 29.7627
+      type: 'test'
+      ...
+    # Subtest: EXP-19 审核拒绝501字意见且记录保持待审核
+    ok 19 - EXP-19 审核拒绝501字意见且记录保持待审核
+      ---
+      duration_ms: 6.8466
+      type: 'test'
+      ...
+    # Subtest: EXP-20 审核拒绝对象类型的意见
+    ok 20 - EXP-20 审核拒绝对象类型的意见
+      ---
+      duration_ms: 5.2512
+      type: 'test'
+      ...
+    # Subtest: EXP-21 500字审核意见可保存
+    ok 21 - EXP-21 500字审核意见可保存
+      ---
+      duration_ms: 10.6552
+      type: 'test'
+      ...
+    # Subtest: EXP-22 无意见驳回返回400
+    ok 22 - EXP-22 无意见驳回返回400
+      ---
+      duration_ms: 5.094
+      type: 'test'
+      ...
+    # Subtest: EXP-23 已审核记录不可重复审核
+    ok 23 - EXP-23 已审核记录不可重复审核
+      ---
+      duration_ms: 8.3068
+      type: 'test'
+      ...
+# Error: 实验故障注入
+#     at connection.execute (E:\\软件测试\\Counselor Tian\\server\\test\\experiment-defects.test.js:160:63)
+#     at reviewRecord (E:\\软件测试\\Counselor Tian\\server\\src\\routes\\reviews.js:62:24)
+#     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+    # Subtest: EXP-24 审计写入故障使状态和审计一起回滚
+    ok 24 - EXP-24 审计写入故障使状态和审计一起回滚
+      ---
+      duration_ms: 9.941
+      type: 'test'
+      ...
+    1..24
+ok 2 - 实验5和6 缺陷复现与回归
+  ---
+  duration_ms: 476.031
+  type: 'suite'
+  ...
+# Subtest: UI-01 注册位置为空时保留空坐标并提示补充
+ok 3 - UI-01 注册位置为空时保留空坐标并提示补充
+  ---
+  duration_ms: 5.2804
+  type: 'test'
+  ...
+# Subtest: UI-02 编辑无坐标地块不产生零坐标
+ok 4 - UI-02 编辑无坐标地块不产生零坐标
+  ---
+  duration_ms: 1.7312
+  type: 'test'
+  ...
+# Subtest: UI-03 合法零坐标不应误判为缺失
+ok 5 - UI-03 合法零坐标不应误判为缺失
+  ---
+  duration_ms: 2.0974
+  type: 'test'
+  ...
+# Subtest: UI-04 切换到缺失的注册位置应清除旧坐标
+ok 6 - UI-04 切换到缺失的注册位置应清除旧坐标
+  ---
+  duration_ms: 1.1914
+  type: 'test'
+  ...
+# Subtest: UI-05 GPS请求采用后端要求的WGS84坐标系
+ok 7 - UI-05 GPS请求采用后端要求的WGS84坐标系
+  ---
+  duration_ms: 1.3964
+  type: 'test'
+  ...
+# Subtest: UI-06 非数值面积被前端拦截
+ok 8 - UI-06 非数值面积被前端拦截
+  ---
+  duration_ms: 1.2243
+  type: 'test'
+  ...
+# Subtest: 计算相邻年度同比、首末年趋势和价格波动
+ok 9 - 计算相邻年度同比、首末年趋势和价格波动
+  ---
+  duration_ms: 3.4151
+  type: 'test'
+  ...
+# Subtest: 缺失年份不伪造同比，零基数不计算百分比，单年数据不判断趋势
+ok 10 - 缺失年份不伪造同比，零基数不计算百分比，单年数据不判断趋势
+  ---
+  duration_ms: 0.5246
+  type: 'test'
+  ...
+# Subtest: 前端展示层正确格式化同比和分析结果
+ok 11 - 前端展示层正确格式化同比和分析结果
+  ---
+  duration_ms: 0.7961
+  type: 'test'
+  ...
+# Subtest: HTTP 与数据库：同年记录聚合，并拒绝无效年份
+ok 12 - HTTP 与数据库：同年记录聚合，并拒绝无效年份
+  ---
+  duration_ms: 445.5807
+  type: 'test'
+  ...
+# Subtest: 表单：真实识别候选确认前不修改；失败和取消保留原值；重复点击只保存一次
+ok 13 - 表单：真实识别候选确认前不修改；失败和取消保留原值；重复点击只保存一次
+  ---
+  duration_ms: 4.7445
+  type: 'test'
+  ...
+# Subtest: HTTP 与 MySQL：真实文件上传识别及种植记录全流程（云端响应模拟、事务回滚）
+ok 14 - HTTP 与 MySQL：真实文件上传识别及种植记录全流程（云端响应模拟、事务回滚）
+  ---
+  duration_ms: 578.349
+  type: 'test'
+  ...
+# Subtest: 面积按唯一地块统计，同一地块的重复记录不重复累加
+ok 15 - 面积按唯一地块统计，同一地块的重复记录不重复累加
+  ---
+  duration_ms: 2.7749
+  type: 'test'
+  ...
+# Subtest: 空数据返回零值，前端图表百分比和格式正确
+ok 16 - 空数据返回零值，前端图表百分比和格式正确
+  ---
+  duration_ms: 0.7148
+  type: 'test'
+  ...
+# Subtest: HTTP 与数据库：管理员统计排除未审核记录并正确去重面积
+ok 17 - HTTP 与数据库：管理员统计排除未审核记录并正确去重面积
+  ---
+  duration_ms: 485.3246
+  type: 'test'
+  ...
+# Subtest: 坐标拒绝空值和非法值，零坐标合法
+ok 18 - 坐标拒绝空值和非法值，零坐标合法
+  ---
+  duration_ms: 2.1093
+  type: 'test'
+  ...
+# Subtest: 缺失天气不变成零；北京时间日期；历史仅统计完整日
+ok 19 - 缺失天气不变成零；北京时间日期；历史仅统计完整日
+  ---
+  duration_ms: 2.6431
+  type: 'test'
+  ...
+# Subtest: 降雨、干旱、低温与霜冻规则分别触发
+ok 20 - 降雨、干旱、低温与霜冻规则分别触发
+  ---
+  duration_ms: 0.7619
+  type: 'test'
+  ...
+# Subtest: 网络错误、限流以及缓存有效期
+ok 21 - 网络错误、限流以及缓存有效期
+  ---
+  duration_ms: 1.1323
+  type: 'test'
+  ...
+# Subtest: HTTP 与数据库：位置归属、无坐标错误、天气接入（LIVE_WEATHER=1 使用真实服务）
+ok 22 - HTTP 与数据库：位置归属、无坐标错误、天气接入（LIVE_WEATHER=1 使用真实服务）
+  ---
+  duration_ms: 418.1826
+  type: 'test'
+  ...
+1..22
+# tests 74
+# suites 2
+# pass 74
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 865.9877

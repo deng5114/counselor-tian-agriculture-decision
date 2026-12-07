@@ -1,0 +1,269 @@
+diff --git a/README.md b/README.md
+index 3904db1..4a53fc6 100644
+--- a/README.md
++++ b/README.md
+@@ -29,9 +29,9 @@ screenshots/   界面截图
+ 
+ ## 本地启动与验证
+ 
+-1. 在 MySQL 中依次执行 `database/schema.sql`、`database/seed.sql`，并按 `server/.env.example` 创建本地 `server/.env`。若本机已使用过旧版数据库，再执行 `database/migrate_midterm_schema.sql` 升级字段；脚本可重复执行且不会删除原数据。
++1. 在 MySQL 中依次执行 `database/schema.sql`、`database/seed.sql`、`database/linkage.sql`，并按 `server/.env.example` 创建本地 `server/.env`。若本机已使用过旧版数据库，再执行 `database/migrate_midterm_schema.sql` 升级字段；迁移脚本可重复执行且不会删除原数据。初始化与种子脚本只用于新库，不要向现有业务库重复导入。
+ 2. 进入 `server/`，执行 `npm install`（首次安装依赖），再执行 `npm start`；健康检查地址为 `http://127.0.0.1:3000/api/health`。
+-3. 在 `server/` 执行 `npm test`，运行 44 个 Node.js 自动化测试。
++3. 在 `server/` 执行 `npm test`，运行 74 个 Node.js 自动化测试（需要可连接的数据库，建议使用独立测试库）。
+ 4. 在微信开发者工具导入 `miniprogram/`；本机模拟器默认使用 `http://127.0.0.1:3000`。
+ 
+ 真机不能访问 `127.0.0.1`。确保手机和电脑位于同一局域网后，可在微信开发者工具控制台执行：
+@@ -42,6 +42,12 @@ getApp().setApiBaseUrl('http://电脑局域网IP:3000')
+ 
+ 重启小程序后该地址会从本地缓存恢复。课程演示鉴权目前仅识别演示用户 ID，服务端会从数据库读取角色并拒绝伪造的角色请求头；正式部署仍需改为微信登录和会话令牌。
+ 
++## 第5和6次实验 缺陷跟踪与修复
++
++2026-11-16 已在隔离 MySQL 5.7.43 中完成本轮测试。原有 44 项和新增 30 项共 74 项测试全部通过，覆盖数据库迁移、地块输入与删除、审核并发与回滚、前端位置处理等。60 个业务与测试 JavaScript 文件通过语法检查。完整记录见 `实验5-6_缺陷跟踪与修复/`。
++
++修复前项目快照、修复后源码包、实验报告、逐项用例、缺陷台账和原始日志均保存在该目录。天气及识别服务的自动化测试采用模拟云端响应，前端采用页面逻辑测试；本轮没有将微信真机或云服务实测计为通过。
++
+ ## 说明
+ 
+ 语音识别和植物图片识别已接入百度智能云，天气数据已接入 Open-Meteo；市场种子数据仍明确标注为课程模拟数据。所有 AI 识别结果只作为候选项，识别失败时保留手动录入入口。
+diff --git a/database/migrate_midterm_schema.sql b/database/migrate_midterm_schema.sql
+index 4b409c3..54f3cac 100644
+--- a/database/migrate_midterm_schema.sql
++++ b/database/migrate_midterm_schema.sql
+@@ -6,6 +6,20 @@ DELIMITER //
+ DROP PROCEDURE IF EXISTS migrate_midterm_schema //
+ CREATE PROCEDURE migrate_midterm_schema()
+ BEGIN
++  IF NOT EXISTS (
++    SELECT 1 FROM information_schema.COLUMNS
++    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'home_lat'
++  ) THEN
++    ALTER TABLE users ADD COLUMN home_lat DECIMAL(10,7) NULL AFTER region;
++  END IF;
++
++  IF NOT EXISTS (
++    SELECT 1 FROM information_schema.COLUMNS
++    WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'home_lng'
++  ) THEN
++    ALTER TABLE users ADD COLUMN home_lng DECIMAL(10,7) NULL AFTER home_lat;
++  END IF;
++
+   IF NOT EXISTS (
+     SELECT 1 FROM information_schema.COLUMNS
+     WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'users' AND COLUMN_NAME = 'password_hash'
+diff --git a/database/schema.sql b/database/schema.sql
+index b04d7ce..0e4f27f 100644
+--- a/database/schema.sql
++++ b/database/schema.sql
+@@ -11,6 +11,8 @@ CREATE TABLE users (
+   password_hash VARCHAR(255) NOT NULL DEFAULT '',
+   role VARCHAR(50) NOT NULL DEFAULT 'farmer',
+   region VARCHAR(100) NOT NULL,
++  home_lat DECIMAL(10,7) NULL,
++  home_lng DECIMAL(10,7) NULL,
+   avatar_url VARCHAR(255) NOT NULL DEFAULT '',
+   background_url VARCHAR(255) NOT NULL DEFAULT '',
+   bio VARCHAR(1000) NOT NULL DEFAULT '',
+diff --git a/miniprogram/pages/plot/index.js b/miniprogram/pages/plot/index.js
+index 994a36d..c25ee91 100644
+--- a/miniprogram/pages/plot/index.js
++++ b/miniprogram/pages/plot/index.js
+@@ -1,5 +1,11 @@
+ ﻿const { request, uploadFile } = require('../../utils/request');
+ 
++function validLocation(latitude, longitude) {
++  const valid = (value, limit) => ['number', 'string'].includes(typeof value) &&
++    String(value).trim() !== '' && Number.isFinite(Number(value)) && Math.abs(Number(value)) <= limit;
++  return valid(latitude, 90) && valid(longitude, 180);
++}
++
+ Page({
+   goBack() { wx.navigateBack({ delta: 1 }); },
+   data: {
+@@ -60,6 +66,7 @@ Page({
+   async loadForEdit(id) {
+     try {
+       const p = await request({ url: '/api/plots/' + id });
++      const hasLocation = validLocation(p.latitude, p.longitude);
+       this.setData({
+         editId: Number(id),
+         name: p.name,
+@@ -67,10 +74,10 @@ Page({
+         areaMu: String(p.area_mu),
+         soilType: p.soil_type || '',
+         region: p.region || '',
+-        latitude: Number(p.latitude),
+-        longitude: Number(p.longitude),
++        latitude: hasLocation ? Number(p.latitude) : null,
++        longitude: hasLocation ? Number(p.longitude) : null,
+         locMode: 'custom',
+-        locTip: '当前位置：' + Number(p.latitude).toFixed(4) + ', ' + Number(p.longitude).toFixed(4)
++        locTip: hasLocation ? '当前位置：' + Number(p.latitude).toFixed(4) + ', ' + Number(p.longitude).toFixed(4) : '尚未保存位置，请选择位置'
+       });
+     } catch (e) {
+       wx.showToast({ title: this.data.plotTerm + '加载失败', icon: 'none' });
+@@ -101,20 +108,20 @@ Page({
+ 
+   useProfileLocation() {
+     const { homeLat, homeLng, homeRegion } = this.data;
+-    if (Number.isFinite(Number(homeLat)) && Number.isFinite(Number(homeLng))) {
++    if (validLocation(homeLat, homeLng)) {
+       this.setData({
+         latitude: Number(homeLat), longitude: Number(homeLng),
+         region: homeRegion,
+         locTip: '使用注册位置：' + homeRegion + '（' + Number(homeLat).toFixed(4) + ', ' + Number(homeLng).toFixed(4) + '）'
+       });
+     } else {
+-      this.setData({ locTip: '注册时未保存位置，请选择其他方式' });
++      this.setData({ latitude: null, longitude: null, locTip: '注册时未保存位置，请选择其他方式' });
+     }
+   },
+ 
+   useGps() {
+     wx.getLocation({
+-      type: 'gcj02',
++      type: 'wgs84',
+       success: (res) => {
+         this.setData({
+           latitude: Number(res.latitude.toFixed(6)),
+@@ -184,10 +191,12 @@ Page({
+ 
+   async submit() {
+     const { editId, name, cropName, areaMu, soilType, region, latitude, longitude } = this.data;
+-    if (!name || !areaMu || Number(areaMu) <= 0) {
++    const area = Number(areaMu);
++    if (!name || !name.trim() || !areaMu || !Number.isFinite(area) || area < 0.01 || area > 99999999.99 ||
++        Math.abs(area * 100 - Math.round(area * 100)) > 0.00001) {
+       wx.showToast({ title: '请填写' + this.data.plotTerm + '名称和有效面积', icon: 'none' }); return;
+     }
+-    if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
++    if (!validLocation(latitude, longitude)) {
+       wx.showToast({ title: '请选择' + this.data.plotTerm + '位置', icon: 'none' }); return;
+     }
+     try {
+diff --git a/server/src/routes/plots.js b/server/src/routes/plots.js
+index f0a3b2f..c747465 100644
+--- a/server/src/routes/plots.js
++++ b/server/src/routes/plots.js
+@@ -6,11 +6,34 @@ const { soilByRegion } = require('../services/soil');
+ const router = express.Router();
+ const { coordinates } = require('../services/weather');
+ 
++function validatePlot({ name, region, areaMu, latitude, longitude }) {
++  const validText = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 100;
++  if (!validText(name) || !validText(region)) {
++    throw Object.assign(new Error('地块名称和区域必须为1至100字的非空文本'), { statusCode: 400 });
++  }
++  const area = Number(areaMu);
++  if (!['number', 'string'].includes(typeof areaMu) || String(areaMu).trim() === '' ||
++      !Number.isFinite(area) || area < 0.01 || area > 99999999.99 ||
++      Math.abs(area * 100 - Math.round(area * 100)) > 0.00001) {
++    throw Object.assign(new Error('面积必须为0.01至99999999.99之间的数值，最多两位小数'), { statusCode: 400 });
++  }
++  return latitude == null && longitude == null ? { latitude: null, longitude: null } : coordinates(latitude, longitude);
++}
++
++function plotError(error, res, next) {
++  if (error.statusCode === 400) return res.status(400).json({ code: 400, message: error.message, data: null });
++  next(error);
++}
++
+ router.delete('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
+   try {
+-    await pool.execute('DELETE FROM plots WHERE id = ? AND user_id = ?', [req.params.id, req.user.id]);
++    const [result] = await pool.execute('DELETE FROM plots WHERE id = ? AND user_id = ?', [req.params.id, req.user.id]);
++    if (!result.affectedRows) return res.status(404).json({ code: 404, message: '地块不存在或无权访问', data: null });
+     res.json({ code: 0, message: '已删除', data: null });
+-  } catch (e) { next(e); }
++  } catch (e) {
++    if (e.code === 'ER_ROW_IS_REFERENCED_2') return res.status(409).json({ code: 409, message: '地块已有种植记录，不能删除', data: null });
++    next(e);
++  }
+ });
+ 
+ router.put('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
+@@ -19,7 +42,7 @@ router.put('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock',
+     if (!owned.length) return res.status(404).json({ code: 404, message: '地块不存在或无权访问', data: null });
+     const old = owned[0];
+     const { name = old.name, cropName = old.crop_name, areaMu = old.area_mu, soilType, region = old.region, latitude = old.latitude, longitude = old.longitude } = req.body || {};
+-    if (Number(areaMu) <= 0) return res.status(400).json({ code: 400, message: '面积必须大于0', data: null });
++    const location = validatePlot({ name, region, areaMu, latitude, longitude });
+ 
+     let finalSoil = soilType || old.soil_type;
+     if (soilType === '') {
+@@ -29,11 +52,11 @@ router.put('/:id', requireLogin, requireRole('farmer','fish_farmer','livestock',
+ 
+     await pool.execute(
+       `UPDATE plots SET name=?, crop_name=?, area_mu=?, soil_type=?, region=?, latitude=?, longitude=? WHERE id=? AND user_id=?`,
+-      [name, String(cropName).slice(0,50), Number(areaMu), finalSoil, region, latitude, longitude, req.params.id, req.user.id]
++      [name.trim(), String(cropName).slice(0,50), Number(areaMu), finalSoil, region.trim(), location.latitude, location.longitude, req.params.id, req.user.id]
+     );
+     const [rows] = await pool.execute('SELECT * FROM plots WHERE id = ?', [req.params.id]);
+     res.json({ code: 0, message: '地块已更新', data: rows[0] });
+-  } catch (error) { next(error); }
++  } catch (error) { plotError(error, res, next); }
+ });
+ 
+ router.put('/:id/location', requireLogin, requireRole('farmer','fish_farmer','livestock','poultry','fruit_grower','forestry','tea_grower','other'), async (req, res, next) => {
+@@ -53,9 +76,7 @@ router.post('/', requireLogin, requireRole('farmer','fish_farmer','livestock','p
+   try {
+     const { name, cropName = '', areaMu, soilType, region, latitude = null, longitude = null } = req.body || {};
+ 
+-    if (!name || !region || areaMu === undefined || Number(areaMu) <= 0) {
+-      return res.status(400).json({ code: 400, message: '地块名称、面积和区域不能为空，面积必须大于0', data: null });
+-    }
++    const location = validatePlot({ name, region, areaMu, latitude, longitude });
+ 
+     // 土壤类型：用户没填就按省份自动查（中国土壤地理分布）
+     let finalSoil = soilType;
+@@ -69,13 +90,13 @@ router.post('/', requireLogin, requireRole('farmer','fish_farmer','livestock','p
+     const [result] = await pool.execute(
+       `INSERT INTO plots (user_id, name, crop_name, area_mu, soil_type, region, latitude, longitude)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+-      [req.user.id, name, String(cropName).slice(0, 50), Number(areaMu), finalSoil, region, latitude, longitude]
++      [req.user.id, name.trim(), String(cropName).slice(0, 50), Number(areaMu), finalSoil, region.trim(), location.latitude, location.longitude]
+     );
+ 
+     const [rows] = await pool.execute('SELECT * FROM plots WHERE id = ?', [result.insertId]);
+     res.status(201).json({ code: 0, message: '创建地块成功', data: { ...rows[0], soil_source: soilSource } });
+   } catch (error) {
+-    next(error);
++    plotError(error, res, next);
+   }
+ });
+ 
+diff --git a/server/src/routes/reviews.js b/server/src/routes/reviews.js
+index c669d9f..67f176b 100644
+--- a/server/src/routes/reviews.js
++++ b/server/src/routes/reviews.js
+@@ -22,7 +22,11 @@ router.get('/pending', requireLogin, requireRole('agronomist'), async (req, res,
+ 
+ async function reviewRecord(req, res, next, result) {
+   try {
+-    const comment = String(req.body?.comment || '').trim();
++    const inputComment = req.body?.comment ?? '';
++    if (typeof inputComment !== 'string' || inputComment.length > 500) {
++      return res.status(400).json({ code: 400, message: '审核意见必须为不超过500字的文本', data: null });
++    }
++    const comment = inputComment.trim();
+     if (result === 'rejected' && !comment) {
+       return res.status(400).json({ code: 400, message: '驳回时必须填写审核意见', data: null });
+     }
+@@ -42,10 +46,14 @@ async function reviewRecord(req, res, next, result) {
+     const connection = await pool.getConnection();
+     try {
+       await connection.beginTransaction();
+-      await connection.execute(
+-        `UPDATE plant_records SET status = ?, review_comment = ? WHERE id = ?`,
++      const [update] = await connection.execute(
++        `UPDATE plant_records SET status = ?, review_comment = ? WHERE id = ? AND status = 'pending'`,
+         [nextStatus, comment || '审核通过', req.params.id]
+       );
++      if (!update.affectedRows) {
++        await connection.rollback();
++        return res.status(409).json({ code: 409, message: '记录已被其他请求审核，请刷新后重试', data: null });
++      }
+       await connection.execute(
+         `INSERT INTO audit_records (target_type, target_id, reviewer_id, result, comment)
+          VALUES ('plant_record', ?, ?, ?, ?)`,
